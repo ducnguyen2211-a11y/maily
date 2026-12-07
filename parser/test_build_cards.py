@@ -34,3 +34,21 @@ for u in ["https://click.shop.example/hero.jpg", "https://cdn.shop.example/h.jpg
           "https://cdn.shop.example/h.jpg?uid=123", "https://cdn.shop.example/a%40b.example/h.jpg", "cid:x"]:
     assert cache_hero(u, "unused", "a@b.example") is None, u
 print("ok hero")
+
+from email.message import EmailMessage
+from build_cards import mail_html
+m = EmailMessage()
+m.set_content("x")
+m.add_alternative('<html><head><title>t</title></head><body style="background:url(https://t.example/b.png)">'
+                  '<img src="https://t.example/p.gif"><img src="https://cdn.example/h.jpg?a=1&amp;b=2"></body></html>', subtype="html")
+h = mail_html(m, {"https://cdn.example/h.jpg?a=1&b=2": "data:image/jpeg;base64,AA"})
+assert "default-src 'none'" in h and h.index("Content-Security-Policy") < h.index("<title>")
+assert ' src="https://' not in h and "url(https" not in h and 'src="data:image/jpeg;base64,AA"' in h
+print("ok mail")
+
+from cardparser import CTA_SKIP
+for t in ["Instagram", "Bank Account ••••1234", "Mein Konto", "hier", "Se désinscrire", "A1B2C3-D4E5F6-0789AB", "a@b.example"]:
+    assert CTA_SKIP.search(t), t
+for t in ["Get 30% off", "Top 10 Deals", "Jetzt einladen", "SIGN UP", "Mehr erfahren", "Zu Ihren Dokumenten"]:
+    assert not CTA_SKIP.search(t), t
+print("ok cta")

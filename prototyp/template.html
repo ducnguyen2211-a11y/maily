@@ -38,6 +38,12 @@ h1{font-family:var(--serif);font-weight:700;font-size:28px;margin:0;letter-spaci
 .codebox button{background:var(--ink);color:#fff;border:0;border-radius:8px;padding:11px 16px;font-weight:700;cursor:pointer}
 .foot{display:flex;gap:22px;padding:12px 2px 10px;font-size:13px;color:var(--mute);border-top:1px solid var(--line);margin-top:10px}
 .foot button{all:unset;cursor:pointer}.foot button:last-child{margin-left:auto}.foot button:hover{text-decoration:underline}
+.card h2,.card .teaser,.card .hero{cursor:pointer}
+.sheet{position:fixed;inset:0;max-width:400px;margin:0 auto;background:#fff;z-index:50;display:flex;flex-direction:column}
+.sheet header{display:flex;align-items:center;gap:10px;padding:10px 12px;border-bottom:1px solid var(--line)}
+.sheet header b{font-size:15px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sheet header button{background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-weight:700;cursor:pointer}
+.sheet iframe{flex:1;width:100%;border:0}
 .end{text-align:center;padding:30px 20px 40px}.end b{font-size:16px;display:block}.end span{font-size:13px;color:var(--mute)}
 /* Alltag */
 .stack{margin:16px 12px}
@@ -150,6 +156,13 @@ function ago(iso){ if(!iso) return ""; const d=new Date(iso), m=(NOW-d)/6e4;
 function dayLabel(iso){ const d=new Date(iso), t=new Date(NOW); t.setHours(0,0,0,0); const diff=Math.floor((t-new Date(d).setHours(0,0,0,0))/864e5);
   if(diff<=0) return "Heute"; if(diff===1) return "Gestern"; if(diff<7) return d.toLocaleDateString("de-DE",{weekday:"long"});
   return d.toLocaleDateString("de-DE",{day:"numeric",month:"long"}); }
+// Ganze Mail: sandbox ohne Skripte, die CSP im Mail-HTML (build_cards.SAFE_HEAD) verbietet jedes Nachladen
+function openMail(i){ const c=CARDS[i];
+  if(!c.body) return toast("Mailtext nicht verfügbar");
+  const s=document.createElement("div"); s.className="sheet";
+  s.innerHTML=`<header><button onclick="this.closest('.sheet').remove()">‹ Zurück</button><b>${esc(c.title||c.brand)}</b></header>`;
+  const f=document.createElement("iframe"); f.setAttribute("sandbox","allow-popups allow-popups-to-escape-sandbox"); f.srcdoc=c.body;
+  s.append(f); document.body.append(s); }
 function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2600); }
 function copy(v){ navigator.clipboard?.writeText(v); toast(`„${v}“ kopiert`); }
 const dbg = c => `<div class="dbg">${esc(c.file)}<br>${c.type}${c.type!==c.type_parser?" (korrigiert, Parser: "+c.type_parser+")":""} · Konfidenz ${c.conf} · ${c.part||"?"}${c.accent?" · Akzent "+c.accent:" · keine Akzentfarbe"}</div>`;
@@ -168,7 +181,7 @@ function feedCard(c){
   const i=CARDS.indexOf(c), p=palette(c), heroOk=c.hero && !c.hero_blocked;
   let media="";
   const discount = c.type==="WERBUNG" && c.offer && /rabatt|off|discount|sparen|reduction|€/i.test(c.offer);
-  if(heroOk) media=`<img class="hero" loading="lazy" referrerpolicy="no-referrer" src="${esc(c.hero.src)}" alt="" onerror="this.remove()">`;
+  if(heroOk) media=`<img class="hero" loading="lazy" referrerpolicy="no-referrer" src="${esc(c.hero.src)}" alt="" onclick="openMail(${i})" onerror="this.remove()">`;
   if(discount && !heroOk) media=`<div class="big">${esc(c.offer.replace(/\s*(rabatt|off|discount)/i,"").replace(/^(\d+)\s?%$/,"−$1 %"))}</div>`;
   const textOnly = !media;
   const code = c.code_value ? `<div class="codebox"><code>${esc(c.code_value)}</code><button onclick="copy('${esc(c.code_value)}')">Kopieren</button></div>` : "";
@@ -177,7 +190,7 @@ function feedCard(c){
   return `<article class="card ${p.light?"on-light":""} ${textOnly?"textonly":""}" style="--a:${p.light?p.t:p.c}">
     <div class="hd" onclick="show('marke','${esc(c.brand)}')"><div class="av">${esc(initials(c.brand))}</div>
       <div class="who"><b>${esc(c.brand)}</b><span>${ago(c.date)}</span></div><span class="chip">${LABEL[c.type]}</span></div>
-    ${dbg(c)}${media}<h2>${esc(c.title)}</h2>${c.teaser?`<p class="teaser">${esc(c.teaser)}</p>`:""}
+    ${dbg(c)}${media}<h2 onclick="openMail(${i})">${esc(c.title)}</h2>${c.teaser?`<p class="teaser" onclick="openMail(${i})">${esc(c.teaser)}</p>`:""}
     ${exp}${code}${cta}
     <div class="foot"><button onclick="toast('${esc(c.brand)} stummgeschaltet (Prototyp)')">Stummschalten</button><button onclick="unsub(${i})">Abmelden</button><button onclick="move(${i})">Gehört in Alltag</button></div>
   </article>`;
@@ -206,8 +219,8 @@ function renderAlltag(){
     <div class="val">${esc(c.code_value.replace(/^(\d{3})(\d{3})$/,"$1 $2"))}</div><div class="row"><button class="copy" onclick="copy('${esc(c.code_value)}')">Kopieren</button><span class="w">${s.txt}</span></div><button class="mv" onclick="move(${CARDS.indexOf(c)})">Gehört in den Feed</button></div>`; };
   const kind=c=>c.signals.consent_trace==="doi"?"todo":/rechnung|facture|invoice|beleg|receipt|statement|auszug|quittung/i.test(c.title)?"beleg":/commande|order|bestell|exp[ée]di|versand|shipped|livraison|delivery/i.test(c.title)?"bestellung":"sonst";
   const docRow=c=>{ const p=palette(c), dot=p.light?p.t:p.c;
-    const act = c.cta && c.cta.text.length<=18 ? `<a class="open" href="${esc(c.cta.href)}" target="_blank" rel="noopener noreferrer">${esc(c.cta.text)}</a>` : `<button class="open" onclick="toast('Würde die Mail öffnen')">Öffnen</button>`;
-    return `<div class="drow"><i style="background:${dot}"></i><div class="dt"><b>${esc(c.title)}</b><span>${esc(c.brand)} · ${ago(c.date)}</span>${dbg(c)}<button class="mv" onclick="move(${CARDS.indexOf(c)})">Gehört in den Feed</button></div>${act}</div>`; };
+    const act = c.cta && c.cta.text.length<=18 ? `<a class="open" href="${esc(c.cta.href)}" target="_blank" rel="noopener noreferrer">${esc(c.cta.text)}</a>` : `<button class="open" onclick="openMail(${CARDS.indexOf(c)})">Öffnen</button>`;
+    return `<div class="drow"><i style="background:${dot}"></i><div class="dt"><b style="cursor:pointer" onclick="openMail(${CARDS.indexOf(c)})">${esc(c.title)}</b><span>${esc(c.brand)} · ${ago(c.date)}</span>${dbg(c)}<button class="mv" onclick="move(${CARDS.indexOf(c)})">Gehört in den Feed</button></div>${act}</div>`; };
   const group=(k,title)=>{ const xs=docs.filter(c=>kind(c)===k); return xs.length?`<div class="sect">${title}</div>${xs.map(docRow).join("")}`:""; };
   let h=`<header class="top"><h1>Alltag</h1><div class="sub">${fresh.length?`${fresh.length} gültiger Code`:"Kein gültiger Code gerade"} · ${docs.length} Bestellungen, Belege, Konten</div></header>`;
   if(fresh.length) h+=`<div class="stack">${fresh.map(c=>codeCard(c,false)).join("")}</div>`;

@@ -5,7 +5,7 @@
 Schreibt ORDNER/cards.json und ORDNER/prototyp.html (Daten eingebettet, daher im
 ignorierten Mail-Ordner). Die Vorlage prototyp/template.html enthält keine Daten.
 """
-import base64, email, glob, hashlib, json, math, os, re, sys, urllib.request
+import base64, email, glob, hashlib, html, json, math, os, re, sys, urllib.request
 from datetime import datetime, timedelta
 from urllib.parse import unquote, urlparse
 from email import policy
@@ -46,6 +46,35 @@ def cache_hero(src, folder, recipient=None):
     os.makedirs(os.path.dirname(path), exist_ok=True)
     open(path, "w", encoding="ascii").write(uri)
     return uri
+
+
+# Ganze Mail im Prototyp: der Browser darf nichts nachladen (CSP), nur eingebettete Bilder (data:)
+SAFE_HEAD = ('<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src data:; '
+             'style-src \'unsafe-inline\'; font-src data:"><meta name="referrer" content="no-referrer"><base target="_blank">')
+REMOTE_ATTR = re.compile(r"""\b(src|srcset|background|poster)(\s*=\s*["']?\s*(?:https?:)?//)""", re.I)
+REMOTE_CSS = re.compile(r"""url\(\s*["']?\s*(?:https?:)?//""", re.I)
+
+
+def mail_html(msg, local=None):
+    """Mail als eigenständiges HTML für ein iframe. local: {Original-URL: data-URI} (zwischengespeicherter Hero).
+    Fremde Bildadressen werden umbenannt, die CSP blockt den Rest (Stylesheets, Schriften, @import)."""
+    body = msg.get_body(preferencelist=("html", "plain"))
+    try:
+        text = body.get_content() if body else ""
+    except (LookupError, ValueError):
+        return None
+    if body and body.get_content_type() == "text/plain":
+        text = f'<pre style="white-space:pre-wrap;font:15px/1.5 system-ui,sans-serif;margin:16px">{html.escape(text)}</pre>'
+    for part in msg.walk():                   # cid:-Bilder liegen in der Mail, also lokal
+        cid = (part.get("Content-ID") or "").strip("<>")
+        if cid and part.get_content_maintype() == "image" and "cid:" + cid in text:
+            uri = f"data:{part.get_content_type()};base64,{base64.b64encode(part.get_payload(decode=True)).decode()}"
+            text = text.replace("cid:" + cid, uri)
+    for orig, uri in (local or {}).items():
+        text = text.replace(orig.replace("&", "&amp;"), uri).replace(orig, uri)
+    text = REMOTE_CSS.sub("url(#", REMOTE_ATTR.sub(r"data-blocked-\1\2", text))
+    head = re.search(r"<head[^>]*>", text, re.I)
+    return text[:head.end()] + SAFE_HEAD + text[head.end():] if head else SAFE_HEAD + text
 
 
 def brand_stats(cards):
@@ -98,6 +127,7 @@ def main(folder, *extra):
         except (TypeError, ValueError):
             card["date"] = None
         card["hero_blocked"] = False
+        orig = card["hero"]["src"] if card["hero"] else None
         # In die Mail eingebettete Bilder (cid:) als data-URI mitgeben, das lädt nichts nach
         if card["hero"] and card["hero"]["src"].startswith("cid:"):
             cid = card["hero"]["src"][4:]
@@ -110,6 +140,7 @@ def main(folder, *extra):
             uri = cache_hero(card["hero"]["src"], folder, parseaddr(msg.get("Delivered-To") or msg.get("To", ""))[1].lower())
             card["hero_blocked"] = uri is None
             card["hero"]["src"] = uri or ""          # Original-URL nicht in den Prototyp: nichts kann sie laden
+        card["body"] = mail_html(msg, {orig: card["hero"]["src"]} if card["hero"] and card["hero"]["src"] else None)
         lab = gmail_labels.get(os.path.splitext(name)[0])
         card["unread"] = None if lab is None else "UNREAD" in lab
         cards.append(card)

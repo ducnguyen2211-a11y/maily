@@ -50,7 +50,7 @@ BRAND_NOISE = re.compile(r"(\s+(notification system|notifications?|client servic
 GENERIC_LOCAL = re.compile(r"^(no-?reply|noreply|donotreply|do-not-reply|info|news(letter)?|hello|team|mail|service|support|contact)$", re.I)
 DISCOUNT_CONTEXT = re.compile(r"rabatt|discount|promo|coupon|gutschein|% ?off|sale|angebot", re.I)
 SOCIAL_RE = re.compile(r"facebook|twitter|instagram|linkedin|youtube|tiktok|pinterest|icon|social|badge|appstore|app-store|google-play|googleplay", re.I)
-BUTTON_SKIP = re.compile(r"unsubscribe|abmelden|abbestellen|view (in|it in your) browser|im browser|privacy|datenschutz|impressum|preferences|einstellungen|manage", re.I)
+BUTTON_SKIP = re.compile(r"unsubscribe|refuser|ablehnen|decline|opt[- ]?out|abmelden|abbestellen|view (in|it in your) browser|im browser|privacy|datenschutz|impressum|preferences|einstellungen|manage", re.I)
 
 
 def clean(s):
@@ -166,28 +166,38 @@ def extract_hero(soup, brand):
     return None
 
 
-def extract_cta(soup):
-    """Auffälligster Button: Link mit Hintergrundfarbe (selbst oder Elternzelle)."""
+# Kein Aufruf zum Handeln: Adressen, maskierte Konto-/Kartennummern, Konto-Navigation, Allerweltswörter
+CTA_SKIP = re.compile(r"@|[•*·]{3,}|\b(mein|my|dein|your)\s+(konto|account|profil|profile)\b|"
+                      r"^(support|hilfe|help|kontakt|contact|hier|here|ici|mehr|plus|more|faq|login|anmelden|"
+                      r"instagram|facebook|linkedin|twitter|x|youtube|tiktok|pinterest|whatsapp|threads|reddit|discord|telegram|spotify|snapchat|mastodon|bluesky)$|"
+                      r"d[ée]sinscri|^(?=.*\d)(?-i:[0-9A-Z]+(?:-[0-9A-Z]+)+)$", re.I)   # Referenz wie A1B2C3-D4E5F6
+
+
+def extract_cta(soup, recipient=None):
+    """Erster Button (Link mit Hintergrundfarbe und Button-Form) im oberen Dreiviertel der Mail;
+    einer aus dem Fußbereich nur, wenn oben keiner ist (dort stehen Pflichtangaben, Konto-Links)."""
+    tags = soup.find_all(True)
+    pos = {id(t): k for k, t in enumerate(tags)}
+    footer = None
     for a in soup.find_all("a"):
         txt = clean(a.get_text(" "))
-        if not (2 <= len(txt) <= 45) or BUTTON_SKIP.search(txt) or ADDRESS_RE.search(txt) or BUTTON_SKIP.search(a.get("href") or ""):
+        if not (2 <= len(txt) <= 45) or BUTTON_SKIP.search(txt) or ADDRESS_RE.search(txt) or CTA_SKIP.search(txt) \
+                or BUTTON_SKIP.search(a.get("href") or "") or (recipient and recipient.lower() in txt.lower()):
             continue
         if a.find("img"):
             continue
-        holders = [a] + list(a.parents)[:3]
-        for hld in holders:
+        for hld in [a] + list(a.parents)[:3]:
             st = _style(hld)
             has_bg = re.search(r"background(?:-color)?:(?!none|transparent|#fff\b|#ffffff|white)", st) or hld.get("bgcolor")
             has_shape = "border-radius" in st or "padding" in st or "display:inline-block" in st
             if has_bg and (has_shape or hld.name in ("td", "a")):
-                color = None
                 m = re.search(r"background(?:-color)?:(#[0-9a-f]{3,6})", st)
-                if m:
-                    color = m.group(1)
-                elif hld.get("bgcolor"):
-                    color = hld.get("bgcolor")
-                return {"text": txt, "color": color, "href": a.get("href")}
-    return None
+                cta = {"text": txt, "color": m.group(1) if m else hld.get("bgcolor"), "href": a.get("href")}
+                if pos[id(a)] < 0.75 * len(tags):
+                    return cta
+                footer = footer or cta
+                break
+    return footer
 
 
 def _sat(hexcol):
@@ -328,7 +338,7 @@ def parse(html, text, subject, sender, display_name=None, headers=None):
     preheader = extract_preheader(soup)
     unsub = has_unsub_link(soup, text)
     hero = extract_hero(soup, brand)
-    cta = extract_cta(soup)
+    cta = extract_cta(soup, email.utils.parseaddr(headers.get("To") or "")[0] or None)
     notice = NOTICE_RE.search(subject or "")
     offer = None if notice else extract_offer(subject, preheader, text)      # 14 % Steuer ist kein Rabatt
     expiry = None if notice else extract_expiry(text, subject)
