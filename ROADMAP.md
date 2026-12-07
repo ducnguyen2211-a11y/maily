@@ -8,7 +8,7 @@ Last updated 2026-12-07. What gets built and why: [PRD](docs/en/PRD.md). How: [A
 |---|---|---|
 | ✅ | **0 · Measurement.** Rule-based parser, measured on hand-labelled real emails before building any app | Done. Results in the [README](README.md#result) |
 | ✅ | **1 · Gmail, local.** Read-only OAuth for my own account, emails through the parser, cards as JSON, clickable prototype | Done. 139 emails from four weeks of my inbox, end to end |
-| 🔨 **Now** | **2 · App (Expo / React Native).** Feed and Everyday on the device, no server, 16 user stories | Wave A in progress (below) |
+| 🔨 **Now** | **2 · App (Expo / React Native).** Feed and Everyday on the device, no server, 16 user stories | Waves A and B mostly done, wave C in progress (below). The app code lives in a private repo |
 | **Next** | **3 · "Following" and brand detail,** derived from Gmail: who I'm subscribed to, how much they send, consent trace, tracking | Only after the beta shows how often the signals exist at all |
 | **Later** | **4 · Open.** Small classifier from user corrections, multi-user operation (Google verification), other providers | Depends on beta numbers |
 
@@ -18,9 +18,9 @@ Each work package (WP) is a ticket with goal, files, predecessors, acceptance, t
 
 | Wave | Work packages | Runs in parallel | Status |
 |---|---|---|---|
-| A | WP 0 sign-in spike · WP 1 scaffold · WP 2 golden generator (Python) | 3 agents | WP 1 and WP 2 done (built, reviewed, merged). WP 0 waits on a one-time Google setup (decision 2) |
-| B | WP 2b "personal email" rule (Python) · WP 3 parser port to TypeScript · WP 4 storage · WP 5 Gmail and sign-in · WP 6 Feed and Everyday UI on demo data · WP 8a sanitising | up to 6 agents | Backlog |
-| C | WP 7 sync · WP 8b email view · WP 9 hero images | 1–3 | Backlog |
+| A | WP 0 sign-in spike · WP 1 scaffold · WP 2 golden generator (Python) | 3 agents | WP 1 and WP 2 done (built, reviewed, merged). WP 0 waits on my iPhone and Apple account (decisions 1 and 2) |
+| B | WP 2b "personal email" rule (Python) · WP 3 parser port to TypeScript · WP 4 storage · WP 5 Gmail and sign-in · WP 6 Feed and Everyday UI on demo data · WP 8a sanitising | up to 6 agents | WP 3, 4, 6 and 8a done. The TypeScript port matches the Python parser field for field on 188 of 189 real emails. WP 5 waits with WP 0. New: WP 2c, parser bugs the port inherited, in progress |
+| C | WP 7 sync · WP 8b email view · WP 9 hero images | 1–3 | WP 8b and WP 9 in progress, plus a design round |
 | D | WP 10 corrections · WP 11 unsubscribe and settings · WP 12 review round, counters, export | 2 | Backlog |
 | E | WP 13 privacy acceptance (leak test on a release build) · WP 14 measurement run | – | Backlog, then one week of daily use |
 
