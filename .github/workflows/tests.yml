@@ -1,0 +1,33 @@
+name: tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  parser:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      # Only what the parser needs; the Gmail client libraries are for the local fetch step.
+      - run: pip install beautifulsoup4 lxml
+      - name: Unit tests
+        run: python -X utf8 -I parser/test_build_cards.py
+      - name: Mechanics check on the invented fixtures
+        # Fixtures test mechanics only (see README). A drop here means a regression, not a quality score.
+        run: |
+          python -X utf8 -I parser/measure.py fixtures/eml fixtures/labels.csv > /dev/null
+          python -X utf8 -I -c "
+          import json, sys
+          s = json.load(open('parser/results.json', encoding='utf-8'))['summary']
+          ok = s['feed_alltag_richtig'] == f\"{s['n']}/{s['n']}\" and s['code']['false_positive'] == 0
+          print('feed/everyday', s['feed_alltag_richtig'], '| code false positives', s['code']['false_positive'])
+          sys.exit(0 if ok else 1)
+          "
