@@ -1,6 +1,6 @@
 # maily
 
-**Newsletters as a feed, not an inbox.** A rule-based parser that turns marketing and newsletter emails from Gmail into brand cards, keeps codes and receipts apart, and shows what each sender can track. Personal side project, runs locally on my own inbox only.
+**Newsletters as a feed, not an inbox.** A rule-based parser that turns marketing and newsletter emails from Gmail into brand cards, keeps codes and receipts apart, and shows what each sender can track. Personal side project, runs locally on my own inbox only. **[Live demo →](https://ducnguyen2211-a11y.github.io/maily/demo/)**
 
 <p>
   <img src="screenshots/feed.jpg" width="230" alt="Feed: one card per brand, brand colour as accent">
@@ -53,7 +53,7 @@ All numbers come from `parser/measure.py` on real, hand-labelled emails from my 
 
 ## Try it
 
-**Demo (invented emails, no real data):** open [`demo/index.html`](demo/index.html) in a browser. Mark a card with "Gehört in Alltag / Feed" to see the correction flow.
+**[Live demo](https://ducnguyen2211-a11y.github.io/maily/demo/)** (invented emails, no real data; source in [`demo/index.html`](demo/index.html)). Mark a card with "Gehört in Alltag / Feed" to see the correction flow.
 
 **On your own mail** (Python 3.11+, a Google Cloud OAuth desktop client in `credentials.json`, scope `gmail.readonly`):
 
