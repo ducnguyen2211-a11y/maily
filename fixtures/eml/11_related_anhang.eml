@@ -1,0 +1,63 @@
+From: Theater am Kanal <spielplan@theater-kanal.example>
+To: test@example.com
+Date: Thu, 03 Dec 2026 06:00:00 +0000
+Subject: Der Spielplan =?utf-8?q?f=C3=BCr?= Januar ist da
+List-Unsubscribe: <https://theater-kanal.example/abmelden>
+MIME-Version: 1.0
+Content-Type: multipart/mixed; boundary="=_11_0"
+
+--=_11_0
+Content-Type: multipart/alternative; boundary="=_11_1"
+
+--=_11_1
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Im Januar zeigen wir drei Premieren und ein Gastspiel aus Lyon. Sonntags lese=
+n Ensemblemitglieder aus ihren Lieblingsb=C3=BCchern.
+
+Abmelden: https://x.example/unsub
+
+--=_11_1
+MIME-Version: 1.0
+Content-Type: multipart/related; boundary="=_11_3"
+
+--=_11_3
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+<div style=3D"display:none;max-height:0;overflow:hidden;mso-hide:all">Drei Pr=
+emieren, ein Gastspiel und Lesungen am Sonntag</div><img src=3D"cid:spielplan=
+-hero@theater-kanal.example" alt=3D"B=C3=BChne" width=3D"600" height=3D"320">=
+<p>Im Januar zeigen wir drei Premieren und ein Gastspiel aus Lyon. Sonntags l=
+esen Ensemblemitglieder aus ihren Lieblingsb=C3=BCchern. Den ganzen Spielplan=
+ findest du im Anhang.</p><table><tr><td style=3D"background-color:#1d4ed8;pa=
+dding:12px 30px;border-radius:6px"><a href=3D"https://theater-kanal.example/s=
+pielplan" style=3D"color:#fff">Spielplan ansehen</a></td></tr></table><table>=
+<tr><td style=3D"font-size:12px"><a href=3D"https://x.example/unsub">Unsubscr=
+ibe</a> =C2=B7 Musterstra=C3=9Fe 1</td></tr></table><img src=3D"https://track=
+.mailer.example/o.gif?id=3Dabc" width=3D"1" height=3D"1" alt=3D"">
+
+--=_11_3
+Content-Type: image/png
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="hero.png"
+Content-ID: <spielplan-hero@theater-kanal.example>
+MIME-Version: 1.0
+
+iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR4nGNg+M/A8B8ABf4C/qfW
+pOMAAAAASUVORK5CYII=
+
+--=_11_3--
+
+--=_11_1--
+
+--=_11_0
+Content-Type: application/pdf
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="spielplan-januar.pdf"
+MIME-Version: 1.0
+
+JVBERi0xLjQKJSBlcmZ1bmRlbgo=
+
+--=_11_0--

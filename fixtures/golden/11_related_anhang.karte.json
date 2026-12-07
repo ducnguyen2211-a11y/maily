@@ -1,0 +1,53 @@
+{
+ "accent": "#1d4ed8",
+ "brand": "Theater am Kanal",
+ "code": false,
+ "code_ttl_min": null,
+ "code_value": null,
+ "conf": "mid",
+ "cta": {
+  "color": "#1d4ed8",
+  "href": "https://theater-kanal.example/spielplan",
+  "text": "Spielplan ansehen"
+ },
+ "expiry": null,
+ "hero": {
+  "conf": "high",
+  "src": "cid:spielplan-hero@theater-kanal.example",
+  "width": 600
+ },
+ "offer": null,
+ "personal": false,
+ "preheader": true,
+ "scores": {
+  "INFORMATION": 2.5,
+  "TRANSAKTION": -2.0,
+  "WERBUNG": 0.0
+ },
+ "signals": {
+  "auth": {
+   "all_pass": false,
+   "dkim": null,
+   "dmarc": null,
+   "spf": null
+  },
+  "consent_trace": null,
+  "footer_sentence": null,
+  "tracking": {
+   "links": 2,
+   "pixel_present": true,
+   "pixels": 1,
+   "tracked_links": 0
+  },
+  "unsub_header": {
+   "http": "https://theater-kanal.example/abmelden",
+   "mailto": null,
+   "one_click": false,
+   "present": true
+  }
+ },
+ "teaser": "Drei Premieren, ein Gastspiel und Lesungen am Sonntag",
+ "title": "Der Spielplan für Januar ist da",
+ "type": "INFORMATION",
+ "unsub": true
+}

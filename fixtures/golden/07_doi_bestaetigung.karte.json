@@ -1,0 +1,49 @@
+{
+ "accent": "#8a2d3b",
+ "brand": "Maison Lumen",
+ "code": false,
+ "code_ttl_min": null,
+ "code_value": null,
+ "conf": "high",
+ "cta": {
+  "color": "#8a2d3b",
+  "href": "https://maisonlumen.example/confirm?t=1",
+  "text": "Anmeldung bestätigen"
+ },
+ "expiry": null,
+ "hero": null,
+ "offer": null,
+ "personal": false,
+ "preheader": false,
+ "scores": {
+  "INFORMATION": 0.0,
+  "TRANSAKTION": 4.0,
+  "WERBUNG": 0.0
+ },
+ "signals": {
+  "auth": {
+   "all_pass": false,
+   "dkim": null,
+   "dmarc": null,
+   "spf": null
+  },
+  "consent_trace": "doi",
+  "footer_sentence": null,
+  "tracking": {
+   "links": 1,
+   "pixel_present": false,
+   "pixels": 0,
+   "tracked_links": 0
+  },
+  "unsub_header": {
+   "http": null,
+   "mailto": null,
+   "one_click": false,
+   "present": false
+  }
+ },
+ "teaser": null,
+ "title": "Bitte bestätige deine Anmeldung",
+ "type": "TRANSAKTION",
+ "unsub": false
+}

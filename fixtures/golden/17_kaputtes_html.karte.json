@@ -1,0 +1,49 @@
+{
+ "accent": null,
+ "brand": "Hafenkino",
+ "code": false,
+ "code_ttl_min": null,
+ "code_value": null,
+ "conf": "mid",
+ "cta": null,
+ "expiry": null,
+ "hero": {
+  "conf": "high",
+  "src": "https://hafenkino.example/filmtage.jpg",
+  "width": 600
+ },
+ "offer": null,
+ "personal": false,
+ "preheader": false,
+ "scores": {
+  "INFORMATION": 2.5,
+  "TRANSAKTION": -2.0,
+  "WERBUNG": 0.0
+ },
+ "signals": {
+  "auth": {
+   "all_pass": false,
+   "dkim": null,
+   "dmarc": null,
+   "spf": null
+  },
+  "consent_trace": null,
+  "footer_sentence": null,
+  "tracking": {
+   "links": 1,
+   "pixel_present": false,
+   "pixels": 0,
+   "tracked_links": 0
+  },
+  "unsub_header": {
+   "http": "https://hafenkino.example/abmelden",
+   "mailto": null,
+   "one_click": false,
+   "present": true
+  }
+ },
+ "teaser": "Zwölf Filme aus Island, Norwegen und Finnland, viele davon zum ersten Mal in Deutschland. An zwei Abenden sind die Regisseurinnen zu Gast.",
+ "title": "Neu im Programm: Nordische Filmtage",
+ "type": "INFORMATION",
+ "unsub": true
+}

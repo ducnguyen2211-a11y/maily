@@ -1,0 +1,23 @@
+{
+ "absender": "shop@gartenkontor.example",
+ "anhaenge": [],
+ "datum": 1796115600000,
+ "eingabe": {
+  "display_name": "Gartenkontor",
+  "headers": {
+   "content-transfer-encoding": "quoted-printable",
+   "content-type": "text/html; charset=\"utf-8\"",
+   "date": "Tue, 01 Dec 2026 09:00:00 +0000",
+   "from": "Gartenkontor <shop@gartenkontor.example>",
+   "list-unsubscribe": "<https://gartenkontor.example/u>",
+   "mime-version": "1.0",
+   "subject": "Saatgut-Sale: 25 % auf alle Tomatensorten",
+   "to": "test@example.com"
+  },
+  "html": "<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">Nur bis Sonntag: 25 % auf Tomaten, Chili und Kräuter</div><img src=\"https://gartenkontor.example/tomaten.jpg\" alt=\"Tomaten\" width=\"600\" height=\"300\"><p>Bis Sonntag 25 % auf alle Tomatensorten. Jetzt für die Anzucht im Februar bestellen.</p><table><tr><td style=\"background-color:#15803d;padding:12px 30px;border-radius:6px\"><a href=\"https://gartenkontor.example/sale\" style=\"color:#fff\">Zum Sale</a></td></tr></table><table><tr><td style=\"font-size:12px\"><a href=\"https://x.example/unsub\">Unsubscribe</a> · Musterstraße 1</td></tr></table><img src=\"https://track.mailer.example/o.gif?id=abc\" width=\"1\" height=\"1\" alt=\"\">\n",
+  "sender": "shop@gartenkontor.example",
+  "subject": "Saatgut-Sale: 25 % auf alle Tomatensorten",
+  "text": ""
+ },
+ "inline": []
+}

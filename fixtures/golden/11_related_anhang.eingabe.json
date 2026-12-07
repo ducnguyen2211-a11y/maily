@@ -1,0 +1,29 @@
+{
+ "absender": "spielplan@theater-kanal.example",
+ "anhaenge": [
+  "spielplan-januar.pdf"
+ ],
+ "datum": 1796277600000,
+ "eingabe": {
+  "display_name": "Theater am Kanal",
+  "headers": {
+   "content-type": "multipart/mixed; boundary=\"=_11_0\"",
+   "date": "Thu, 03 Dec 2026 06:00:00 +0000",
+   "from": "Theater am Kanal <spielplan@theater-kanal.example>",
+   "list-unsubscribe": "<https://theater-kanal.example/abmelden>",
+   "mime-version": "1.0",
+   "subject": "Der Spielplan für Januar ist da",
+   "to": "test@example.com"
+  },
+  "html": "<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">Drei Premieren, ein Gastspiel und Lesungen am Sonntag</div><img src=\"cid:spielplan-hero@theater-kanal.example\" alt=\"Bühne\" width=\"600\" height=\"320\"><p>Im Januar zeigen wir drei Premieren und ein Gastspiel aus Lyon. Sonntags lesen Ensemblemitglieder aus ihren Lieblingsbüchern. Den ganzen Spielplan findest du im Anhang.</p><table><tr><td style=\"background-color:#1d4ed8;padding:12px 30px;border-radius:6px\"><a href=\"https://theater-kanal.example/spielplan\" style=\"color:#fff\">Spielplan ansehen</a></td></tr></table><table><tr><td style=\"font-size:12px\"><a href=\"https://x.example/unsub\">Unsubscribe</a> · Musterstraße 1</td></tr></table><img src=\"https://track.mailer.example/o.gif?id=abc\" width=\"1\" height=\"1\" alt=\"\">\n",
+  "sender": "spielplan@theater-kanal.example",
+  "subject": "Der Spielplan für Januar ist da",
+  "text": "Im Januar zeigen wir drei Premieren und ein Gastspiel aus Lyon. Sonntags lesen Ensemblemitglieder aus ihren Lieblingsbüchern.\n\nAbmelden: https://x.example/unsub\n"
+ },
+ "inline": [
+  {
+   "cid": "spielplan-hero@theater-kanal.example",
+   "mime": "image/png"
+  }
+ ]
+}

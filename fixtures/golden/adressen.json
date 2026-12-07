@@ -1,0 +1,138 @@
+{
+ "faelle": [
+  {
+   "eingabe": "Name <a@b.example>",
+   "ergebnis": [
+    "Name",
+    "a@b.example"
+   ]
+  },
+  {
+   "eingabe": "\"Nachname, Vorname\" <a@b.example>",
+   "ergebnis": [
+    "Nachname, Vorname",
+    "a@b.example"
+   ]
+  },
+  {
+   "eingabe": "a@b.example (Name)",
+   "ergebnis": [
+    "Name",
+    "a@b.example"
+   ]
+  },
+  {
+   "eingabe": "a@b.example",
+   "ergebnis": [
+    "",
+    "a@b.example"
+   ]
+  },
+  {
+   "eingabe": "<a@b.example>",
+   "ergebnis": [
+    "",
+    "a@b.example"
+   ]
+  },
+  {
+   "eingabe": "",
+   "ergebnis": [
+    "",
+    ""
+   ]
+  },
+  {
+   "eingabe": "kein at",
+   "ergebnis": [
+    "",
+    "kein"
+   ]
+  },
+  {
+   "eingabe": "Name <a@b.example>, Zweite <c@d.example>",
+   "ergebnis": [
+    "",
+    ""
+   ]
+  },
+  {
+   "eingabe": "a@b.example, c@d.example",
+   "ergebnis": [
+    "",
+    ""
+   ]
+  },
+  {
+   "eingabe": "\"Zitat \\\" drin\" <a@b.example>",
+   "ergebnis": [
+    "Zitat \" drin",
+    "a@b.example"
+   ]
+  },
+  {
+   "eingabe": "M\u00fchlenb\u00e4ckerei Kr\u00f6ger <news@kroeger-muehle.example>",
+   "ergebnis": [
+    "M\u00fchlenb\u00e4ckerei Kr\u00f6ger",
+    "news@kroeger-muehle.example"
+   ]
+  },
+  {
+   "eingabe": "=?utf-8?q?M=C3=BChle?= <a@b.example>",
+   "ergebnis": [
+    "=?utf-8?q?M=C3=BChle?=",
+    "a@b.example"
+   ]
+  },
+  {
+   "eingabe": "Name<a@b.example>",
+   "ergebnis": [
+    "Name",
+    "a@b.example"
+   ]
+  },
+  {
+   "eingabe": "  Name   <a@b.example>  ",
+   "ergebnis": [
+    "Name",
+    "a@b.example"
+   ]
+  },
+  {
+   "eingabe": "Name <A@B.Example>",
+   "ergebnis": [
+    "Name",
+    "A@B.Example"
+   ]
+  },
+  {
+   "eingabe": "<>",
+   "ergebnis": [
+    "",
+    ""
+   ]
+  },
+  {
+   "eingabe": "Name <a@b.example",
+   "ergebnis": [
+    "Name",
+    "a@b.example"
+   ]
+  },
+  {
+   "eingabe": "\"\" <a@b.example>",
+   "ergebnis": [
+    "",
+    "a@b.example"
+   ]
+  },
+  {
+   "eingabe": "a@b@c.example",
+   "ergebnis": [
+    "",
+    ""
+   ]
+  }
+ ],
+ "python": "3.14.7"
+}

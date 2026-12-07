@@ -1,0 +1,45 @@
+{
+ "accent": null,
+ "brand": "Mühlenbäckerei Kröger",
+ "code": false,
+ "code_ttl_min": null,
+ "code_value": null,
+ "conf": "mid",
+ "cta": null,
+ "expiry": null,
+ "hero": null,
+ "offer": null,
+ "personal": false,
+ "preheader": false,
+ "scores": {
+  "INFORMATION": 2.0,
+  "TRANSAKTION": -2.0,
+  "WERBUNG": 0.0
+ },
+ "signals": {
+  "auth": {
+   "all_pass": false,
+   "dkim": null,
+   "dmarc": null,
+   "spf": null
+  },
+  "consent_trace": null,
+  "footer_sentence": "Sie erhalten diesen Newsletter, weil Sie sich auf kroeger-muehle.example angemeldet haben.",
+  "tracking": {
+   "links": 1,
+   "pixel_present": true,
+   "pixels": 1,
+   "tracked_links": 0
+  },
+  "unsub_header": {
+   "http": "https://kroeger-muehle.example/abmelden?u=9",
+   "mailto": null,
+   "one_click": false,
+   "present": true
+  }
+ },
+ "teaser": "Unser neues Roggenbrot mit Kümmel ist ab Donnerstag in allen Filialen. Dazu gibt es Geschichten über Öfen, Mehl und Geduld, die wir in diesem Winter gesammelt haben. Sie erhalten diesen Newsletter, we",
+ "title": "Neues aus der Mühle: Roggenbrot mit Kümmel",
+ "type": "INFORMATION",
+ "unsub": true
+}

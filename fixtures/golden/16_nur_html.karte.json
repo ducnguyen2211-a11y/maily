@@ -1,0 +1,53 @@
+{
+ "accent": "#15803d",
+ "brand": "Gartenkontor",
+ "code": false,
+ "code_ttl_min": null,
+ "code_value": null,
+ "conf": "high",
+ "cta": {
+  "color": "#15803d",
+  "href": "https://gartenkontor.example/sale",
+  "text": "Zum Sale"
+ },
+ "expiry": null,
+ "hero": {
+  "conf": "high",
+  "src": "https://gartenkontor.example/tomaten.jpg",
+  "width": 600
+ },
+ "offer": "25 %",
+ "personal": false,
+ "preheader": true,
+ "scores": {
+  "INFORMATION": 0.5,
+  "TRANSAKTION": -1.0,
+  "WERBUNG": 4.0
+ },
+ "signals": {
+  "auth": {
+   "all_pass": false,
+   "dkim": null,
+   "dmarc": null,
+   "spf": null
+  },
+  "consent_trace": null,
+  "footer_sentence": null,
+  "tracking": {
+   "links": 2,
+   "pixel_present": true,
+   "pixels": 1,
+   "tracked_links": 0
+  },
+  "unsub_header": {
+   "http": "https://gartenkontor.example/u",
+   "mailto": null,
+   "one_click": false,
+   "present": true
+  }
+ },
+ "teaser": "Nur bis Sonntag: 25 % auf Tomaten, Chili und Kräuter",
+ "title": "Saatgut-Sale: 25 % auf alle Tomatensorten",
+ "type": "WERBUNG",
+ "unsub": true
+}

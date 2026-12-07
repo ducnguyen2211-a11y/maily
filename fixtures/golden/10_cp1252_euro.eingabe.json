@@ -1,0 +1,23 @@
+{
+ "absender": "angebote@kerzenwerk.example",
+ "anhaenge": [],
+ "datum": 1796310000000,
+ "eingabe": {
+  "display_name": "Kerzenwerk Nord",
+  "headers": {
+   "content-type": "multipart/alternative; boundary=\"=_10_0\"",
+   "date": "Thu, 03 Dec 2026 15:00:00 +0000",
+   "from": "Kerzenwerk Nord <angebote@kerzenwerk.example>",
+   "list-unsubscribe": "<https://kerzenwerk.example/u?id=10>",
+   "list-unsubscribe-post": "List-Unsubscribe=One-Click",
+   "mime-version": "1.0",
+   "subject": "Advent: 15 € sparen – nur bis Heiligabend",
+   "to": "test@example.com"
+  },
+  "html": "<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">„Advent“ – spare 15 € auf alle Bienenwachskerzen</div><p>Nur bis 24.12.: Spare 15 € auf alle Bienenwachskerzen – handgezogen in Kiel.</p><table><tr><td style=\"background-color:#b45309;padding:12px 30px;border-radius:6px\"><a href=\"https://kerzenwerk.example/advent\" style=\"color:#fff\">Jetzt sparen</a></td></tr></table><table><tr><td style=\"font-size:12px\"><a href=\"https://x.example/unsub\">Unsubscribe</a> · Musterstraße 1</td></tr></table><img src=\"https://track.mailer.example/o.gif?id=abc\" width=\"1\" height=\"1\" alt=\"\">\n",
+  "sender": "angebote@kerzenwerk.example",
+  "subject": "Advent: 15 € sparen – nur bis Heiligabend",
+  "text": "„Advent“ – spare 15 € auf alle Bienenwachskerzen.\n\nNur bis 24.12.: Spare 15 € auf alle Bienenwachskerzen – handgezogen in Kiel.\n\nAbmelden: https://x.example/unsub\n"
+ },
+ "inline": []
+}

@@ -1,0 +1,21 @@
+{
+ "absender": "noreply@kiosk-app.example",
+ "anhaenge": [],
+ "datum": 1796212800000,
+ "eingabe": {
+  "display_name": "Kiosk App",
+  "headers": {
+   "content-type": "multipart/alternative; boundary=\"=_13_0\"",
+   "date": "Wed, 02 Dec 2026 12:00:00 +0000",
+   "from": "Kiosk App <noreply@kiosk-app.example>",
+   "mime-version": "1.0",
+   "subject": "🔐 Dein Anmeldecode für Kiosk 🎉",
+   "to": "test@example.com"
+  },
+  "html": "<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">Dein Code ist da 🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨🔐✨</div><table><tr><td>🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉 Hallo! 👋</td></tr><tr><td>Dein Anmeldecode: <b>739204</b> ⏱️ Er läuft in 15 Minuten ab.</td></tr><tr><td>Wenn du das nicht warst, ignoriere diese Mail. 🙏</td></tr></table>\n",
+  "sender": "noreply@kiosk-app.example",
+  "subject": "🔐 Dein Anmeldecode für Kiosk 🎉",
+  "text": "🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉🎉 Hallo! 👋\n\nDein Anmeldecode: 739204 ⏱️ Er läuft in 15 Minuten ab.\n\nWenn du das nicht warst, ignoriere diese Mail. 🙏\n"
+ },
+ "inline": []
+}

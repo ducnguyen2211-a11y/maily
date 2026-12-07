@@ -1,0 +1,22 @@
+{
+ "absender": "news@kroeger-muehle.example",
+ "anhaenge": [],
+ "datum": 1796342400000,
+ "eingabe": {
+  "display_name": "Mühlenbäckerei Kröger",
+  "headers": {
+   "content-type": "multipart/alternative; boundary=\"=_09_0\"",
+   "date": "Fri, 04 Dec 2026 00:00:00 +0000",
+   "from": "Mühlenbäckerei Kröger <news@kroeger-muehle.example>",
+   "list-unsubscribe": "<https://kroeger-muehle.example/abmelden?u=9>",
+   "mime-version": "1.0",
+   "subject": "Neues aus der Mühle: Roggenbrot mit Kümmel",
+   "to": "test@example.com"
+  },
+  "html": "<table><tr><td><h2>Grüße aus der Mühle</h2><p>Unser neues Roggenbrot mit Kümmel ist ab Donnerstag in allen Filialen. Dazu gibt es Geschichten über Öfen, Mehl und Geduld, die wir in diesem Winter gesammelt haben.</p></td></tr><tr><td style=\"font-size:11px\">Sie erhalten diesen Newsletter, weil Sie sich auf kroeger-muehle.example angemeldet haben.</td></tr></table><table><tr><td style=\"font-size:12px\"><a href=\"https://x.example/unsub\">Unsubscribe</a> · Musterstraße 1</td></tr></table><img src=\"https://track.mailer.example/o.gif?id=abc\" width=\"1\" height=\"1\" alt=\"\">\n",
+  "sender": "news@kroeger-muehle.example",
+  "subject": "Neues aus der Mühle: Roggenbrot mit Kümmel",
+  "text": "Grüße aus der Mühle\n\nUnser neues Roggenbrot mit Kümmel ist ab Donnerstag in allen Filialen. Dazu gibt es Geschichten über Öfen, Mehl und Geduld, die wir in diesem Winter gesammelt haben.\n\nSie erhalten diesen Newsletter, weil Sie sich auf kroeger-muehle.example angemeldet haben.\n\nAbmelden: https://x.example/unsub\n"
+ },
+ "inline": []
+}

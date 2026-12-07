@@ -1,11 +1,11 @@
 From: Beispiel-Shop <orders@shop.example>
 To: test@example.com
+Date: Sat, 05 Dec 2026 03:00:00 +0000
 Subject: Deine Bestellung ist unterwegs
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
- boundary="===============6866479500089994493=="
+Content-Type: multipart/alternative; boundary="=_06_0"
 
---===============6866479500089994493==
+--=_06_0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 
@@ -13,7 +13,7 @@ Deine Bestellung 48213 wurde versendet. Voraussichtliche Lieferung: Mittwoch.
 
 Abmelden: https://x.example/unsub
 
---===============6866479500089994493==
+--=_06_0
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
@@ -25,4 +25,4 @@ x"><a href=3D"https://x.example/unsub">Unsubscribe</a> =C2=B7 Musterstra=C3=
 =9Fe 1</td></tr></table><img src=3D"https://track.mailer.example/o.gif?id=3Da=
 bc" width=3D"1" height=3D"1" alt=3D"">
 
---===============6866479500089994493==--
+--=_06_0--

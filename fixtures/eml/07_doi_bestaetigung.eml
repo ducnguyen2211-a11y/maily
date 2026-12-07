@@ -1,11 +1,11 @@
 From: Maison Lumen <hello@maisonlumen.example>
 To: test@example.com
+Date: Fri, 04 Dec 2026 18:00:00 +0000
 Subject: Bitte =?utf-8?q?best=C3=A4tige?= deine Anmeldung
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
- boundary="===============6338511237694352717=="
+Content-Type: multipart/alternative; boundary="=_07_0"
 
---===============6338511237694352717==
+--=_07_0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
@@ -13,7 +13,7 @@ Hallo, fast geschafft. Bitte bestätige deine E-Mail-Adresse.
 
 https://maisonlumen.example/confirm?t=1
 
---===============6338511237694352717==
+--=_07_0
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
@@ -24,4 +24,4 @@ se, damit wir dir den Newsletter schicken d=C3=BCrfen.</td></tr><tr><td style=
 n.example/confirm?t=3D1" style=3D"color:#fff">Anmeldung best=C3=A4tigen</a></=
 td></tr></table>
 
---===============6338511237694352717==--
+--=_07_0--

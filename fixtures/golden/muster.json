@@ -1,0 +1,359 @@
+{
+ "ADDRESS_RE": {
+  "modul": "cardparser",
+  "muster": "\\b\\d{5}\\b|stra(\u00df|ss)e\\b|\\bstr\\.|\\bstreet\\b|\\brue\\b",
+  "schalter": "i"
+ },
+ "ALLTAG_BELEG_RE": {
+  "modul": "cardparser",
+  "muster": "rechnung|facture|invoice|beleg|receipt|statement|auszug|quittung",
+  "schalter": "i"
+ },
+ "ALLTAG_BESTELLUNG_RE": {
+  "modul": "cardparser",
+  "muster": "commande|order|bestell|exp[\u00e9e]di|versand|shipped|livraison|delivery",
+  "schalter": "i"
+ },
+ "BRACKET_RE": {
+  "modul": "cardparser",
+  "muster": "\\[[^\\[\\]]*\\]",
+  "schalter": ""
+ },
+ "BRAND_FROM_RE": {
+  "modul": "cardparser",
+  "muster": ".+?\\s+(?:from|von|de chez)\\s+(.+)$",
+  "schalter": ""
+ },
+ "BRAND_NOISE": {
+  "modul": "cardparser",
+  "muster": "(\\s+(notification system|notifications?|client services|customer (care|service)|support|france|fr|de|deutschland|germany|uk|es|it)|\\s+-\\s+\\w+)+$",
+  "schalter": "i"
+ },
+ "BRAND_PAREN_RE": {
+  "modul": "cardparser",
+  "muster": ".+?\\s*\\(([^)]+)\\)$",
+  "schalter": ""
+ },
+ "BUTTON_SKIP": {
+  "modul": "cardparser",
+  "muster": "unsubscribe|refuser|ablehnen|decline|opt[- ]?out|abmelden|abbestellen|view (in|it in your) browser|im browser|privacy|datenschutz|impressum|preferences|einstellungen|manage",
+  "schalter": "i"
+ },
+ "CITY_AFTER_RE": {
+  "modul": "cardparser",
+  "muster": "\\s+[A-Z\u00c4\u00d6\u00dc][a-z\u00e4\u00f6\u00fc\u00e9\u00e8]",
+  "schalter": ""
+ },
+ "CODE_KEYWORDS": {
+  "modul": "cardparser",
+  "muster": "verification|verify|best[a\u00e4]tigungs?code|pr[\u00fcu]f(ungs)?code|zugangscode|anmeldecode|einmalcode|sicherheitscode|security code|one[- ]?time|einmal|otp|\\bcode\\b|\\bpin\\b|log[- ]?in|sign[- ]?in",
+  "schalter": "i"
+ },
+ "CODE_TOKEN": {
+  "modul": "cardparser",
+  "muster": "(?<![\\w\u20ac$.,*-])(\\d{4,8}|[A-Z0-9]{3}-[A-Z0-9]{3}|[A-Z0-9]{6,8})(?!\\w)(?![.,-]\\w)",
+  "schalter": ""
+ },
+ "CTA_BG_HEX_RE": {
+  "modul": "cardparser",
+  "muster": "background(?:-color)?:(#[0-9a-f]{3,6})",
+  "schalter": ""
+ },
+ "CTA_BG_RE": {
+  "modul": "cardparser",
+  "muster": "background(?:-color)?:(?!none|transparent|#fff\\b|#ffffff|white)",
+  "schalter": ""
+ },
+ "CTA_SKIP": {
+  "jedes": [
+   {
+    "muster": "@|[\u2022*\u00b7]{3,}|\\b(mein|my|dein|your)\\s+(konto|account|profil|profile)\\b|^(support|hilfe|help|kontakt|contact|hier|here|ici|mehr|plus|more|faq|login|anmelden|instagram|facebook|linkedin|twitter|x|youtube|tiktok|pinterest|whatsapp|threads|reddit|discord|telegram|spotify|snapchat|mastodon|bluesky)$|d[\u00e9e]sinscri",
+    "schalter": "i"
+   },
+   {
+    "muster": "^(?=.*\\d)[0-9A-Z]+(?:-[0-9A-Z]+)+$",
+    "schalter": ""
+   }
+  ],
+  "modul": "cardparser"
+ },
+ "CTA_SKIP_I": {
+  "modul": "cardparser",
+  "muster": "@|[\u2022*\u00b7]{3,}|\\b(mein|my|dein|your)\\s+(konto|account|profil|profile)\\b|^(support|hilfe|help|kontakt|contact|hier|here|ici|mehr|plus|more|faq|login|anmelden|instagram|facebook|linkedin|twitter|x|youtube|tiktok|pinterest|whatsapp|threads|reddit|discord|telegram|spotify|snapchat|mastodon|bluesky)$|d[\u00e9e]sinscri",
+  "schalter": "i"
+ },
+ "CTA_SKIP_REF": {
+  "modul": "cardparser",
+  "muster": "^(?=.*\\d)[0-9A-Z]+(?:-[0-9A-Z]+)+$",
+  "schalter": ""
+ },
+ "DISCOUNT_CONTEXT": {
+  "modul": "cardparser",
+  "muster": "rabatt|discount|promo|coupon|gutschein|% ?off|sale|angebot",
+  "schalter": "i"
+ },
+ "DOI_SUBJ": {
+  "modul": "signals",
+  "muster": "(best[a\u00e4]tig\\w*|confirm\\w*|verify|verifizier\\w*|activate|aktivier\\w*)[^.]{0,40}(anmeldung|abo\\b|abonnement|subscription|e-?mail(-adresse)?|newsletter|address|adresse|registrierung)|(anmeldung|subscription|abonnement|newsletter|registrierung)[^.]{0,30}(best[a\u00e4]tig\\w*|confirm\\w*)|one more step|noch ein schritt|last step|almost (done|there)|fast geschafft|bitte best[a\u00e4]tigen|please confirm|confirm your",
+  "schalter": "i"
+ },
+ "EXPIRY_RE": {
+  "modul": "cardparser",
+  "muster": "(?:until|bis|ends?|endet|valid (?:until|through)|expires?|jusqu['\u2019]au|g[\u00fcu]ltig bis)\\s+(?:zum\\s+|zur\\s+|to\\s+|on\\s+|au\\s+)?((?:mon|tue|wed|thu|fri|sat|sun|mo|di|mi|do|fr|sa|so)[a-z]*,?\\s+)?(\\d{1,2}[./]\\s?\\d{1,2}\\.?(?:\\s?\\d{2,4})?|\\d{1,2}\\.?\\s+(?:jan(?:uar|uary|vier)?|feb(?:ruar|ruary)?|f[\u00e9e]v(?:rier)?|m[\u00e4a]rz|march|mars|apr(?:il)?|avr(?:il)?|ma[iy]|jun[ie]?|juin|jul[iy]?|juil(?:let)?|aug(?:ust)?|ao[u\u00fb]t|sep(?:t(?:ember|embre)?)?|o[ck]t(?:ober|obre)?|nov(?:ember|embre)?|de[cz](?:ember)?|d[\u00e9e]c(?:embre)?)\\.?(?:\\s?\\d{4})?|(?:jan(?:uar|uary|vier)?|feb(?:ruar|ruary)?|f[\u00e9e]v(?:rier)?|m[\u00e4a]rz|march|mars|apr(?:il)?|avr(?:il)?|ma[iy]|jun[ie]?|juin|jul[iy]?|juil(?:let)?|aug(?:ust)?|ao[u\u00fb]t|sep(?:t(?:ember|embre)?)?|o[ck]t(?:ober|obre)?|nov(?:ember|embre)?|de[cz](?:ember)?|d[\u00e9e]c(?:embre)?)\\.?\\s+\\d{1,2}(?:st|nd|rd|th)?(?:,?\\s*\\d{4})?)\\b",
+  "schalter": "i"
+ },
+ "FOOTER_RE": {
+  "jedes": [
+   {
+    "muster": "(du|sie) erh[a\u00e4]lt(st|en)? (diese|diesen)\\s*(e-?mail|newsletter|nachricht|mails?)[^.]{0,40}(weil|da)\\s(?:[^.]|\\.(?=\\S)){3,200}?\\.(?=\\s|$)",
+    "schalter": "i"
+   },
+   {
+    "muster": "(weil|da) (du|sie) sich?\\s(?:[^.]|\\.(?=\\S)){0,80}(angemeldet|registriert|abonniert|eingetragen)(?:[^.]|\\.(?=\\S)){0,120}?\\.(?=\\s|$)",
+    "schalter": "i"
+   },
+   {
+    "muster": "you(?:'|\\u2019)?(?:re| are) receiving this (?:e-?mail|message|newsletter)?\\s*because\\s(?:[^.]|\\.(?=\\S)){3,200}?\\.(?=\\s|$)",
+    "schalter": "i"
+   },
+   {
+    "muster": "you (?:are )?receiv(?:e|ing) this (?:e-?mail|message|newsletter) (?:because|as)\\s(?:[^.]|\\.(?=\\S)){3,200}?\\.(?=\\s|$)",
+    "schalter": "i"
+   },
+   {
+    "muster": "you (?:signed|opted|subscribed)\\s?(?:up|in)?\\s(?:[^.]|\\.(?=\\S)){3,160}?\\.(?=\\s|$)",
+    "schalter": "i"
+   },
+   {
+    "muster": "vous recevez (?:cet|ce|cette) (?:e-?mail|courriel|message|newsletter)[^.]{0,40}(?:car|parce que)\\s(?:[^.]|\\.(?=\\S)){3,200}?\\.(?=\\s|$)",
+    "schalter": "i"
+   }
+  ],
+  "modul": "signals"
+ },
+ "FREEMAIL_RE": {
+  "modul": "cardparser",
+  "muster": "^(gmail\\.com|googlemail\\.com|proton\\.me|protonmail\\.(com|ch)|pm\\.me|icloud\\.com|me\\.com|mac\\.com|gmx\\.(de|net|at|ch)|web\\.de|outlook\\.(com|de|fr)|hotmail\\.(com|de|fr)|live\\.(com|de|fr)|yahoo\\.(com|de|fr)|t-online\\.de|freenet\\.de|orange\\.fr|free\\.fr|laposte\\.net)$",
+  "schalter": "i"
+ },
+ "GENERIC_LOCAL": {
+  "modul": "cardparser",
+  "muster": "^(no-?reply|noreply|donotreply|do-not-reply|info|news(letter)?|hello|team|mail|service|support|contact)$",
+  "schalter": "i"
+ },
+ "GREETING_RE": {
+  "modul": "cardparser",
+  "muster": "^(hi|hallo|hello|dear|liebe[r]?)\\b",
+  "schalter": "i"
+ },
+ "HERO_MAX": {
+  "modul": "build_cards",
+  "zahl": 2000000
+ },
+ "HEX6_RE": {
+  "modul": "cardparser",
+  "muster": "#[0-9a-fA-F]{6}\\b",
+  "schalter": ""
+ },
+ "INVISIBLE": {
+  "modul": "cardparser",
+  "muster": "[\u200b-\u200f\u034f\ufeff\u2060\\xa0\u00ad]",
+  "schalter": ""
+ },
+ "LOCATION": {
+  "modul": "build_cards",
+  "muster": "Standort|location|angekommen|verlassen|arrived|left",
+  "schalter": "i"
+ },
+ "NEWSY_RE": {
+  "modul": "cardparser",
+  "muster": "\\b(news|neu\\w*|new|nouveau\\w*|tips|tipps|astuces|entdecke\\w*|discover|webinar|guide|ratgeber)\\b",
+  "schalter": "i"
+ },
+ "NON_WORD_RE": {
+  "modul": "cardparser",
+  "muster": "\\W+",
+  "schalter": ""
+ },
+ "NOTICE_RE": {
+  "modul": "cardparser",
+  "muster": "\\b(terms( of (service|use))?|\\w*bedingungen|agb|datenschutz\\w*|privacy|confidentialit[\u00e9e]|conditions g[\u00e9e]n[\u00e9e]rales|(price|pricing|preis|tax|steuer)\\w*\\s+(updates?|changes?|[\u00e4a]nderung\\w*|anpassung\\w*)|preis[\u00e4a]nderung\\w*|preisanpassung\\w*|important updates?|wichtige (\u00e4nderung|hinweis|information)\\w*|(changes|updates?) to (our|your)|\u00e4nderungen? (an|unserer|der)|(privacy|cookie|data|community) polic(y|ies)|(changes?|updates?) to [\\w'\u2019]+ polic(y|ies)|polic(y|ies) (updates?|changes?)|(datenschutz|nutzungs|community)richtlinie\\w*|richtlinien[\u00e4a]nderung\\w*)\\b",
+  "schalter": "i"
+ },
+ "NOTIF_RE": {
+  "modul": "cardparser",
+  "muster": "\\b(invited|commented|mentioned|replied|kommentiert|erw[\u00e4a]hnt|geantwortet|a comment[\u00e9e]|new message|neue nachricht|followers?|follow(ed|s) you|your (1st |first )?contribution|cited|snapshot of your|new (login|device)|notification|benachrichtigung|profile views|connection request)\\b",
+  "schalter": "i"
+ },
+ "OFFER_RE": {
+  "modul": "cardparser",
+  "muster": "(?<![\\d.,])([1-9]\\d?)\\s?%(?:\\s*(?:off|rabatt|discount|sparen|reduction))?|(?:save|spare|sparen)\\s+(?:\u20ac|\\$|\u00a3)?\\s?\\d+|(?:\u20ac|\\$|\u00a3)\\s?\\d+\\s*(?:off|rabatt)",
+  "schalter": "i"
+ },
+ "OWN_REPORT_RE": {
+  "modul": "cardparser",
+  "muster": "\\b(weekly|monthly|daily|w[\u00f6o]chentlich\\w*|monatlich\\w*|t[\u00e4a]glich\\w*|hebdomadaire|mensuel)\\s+(uptime|usage|nutzungs\\w*|monitoring|activity|aktivit[\u00e4a]ts\\w*)\\s+(report|bericht|rapport)\\b",
+  "schalter": "i"
+ },
+ "PERSONAL_RE": {
+  "modul": "cardparser",
+  "muster": "\\b(your|dein\\w*|ihr\\w*|votre|vos)\\b(\\W+[\\w'\u2019-]+){0,4}?\\W+(accounts?|konto|konten|compte|database|datenbank|submission|einreichung|report|bericht|rapport|bulletin|dossier|membership|mitgliedschaft|trial|testzeitraum|export|workspace|statement|kontoauszug|paket|sendung|colis|termin|rendez-vous)\\b",
+  "schalter": "i"
+ },
+ "PER_USER": {
+  "modul": "build_cards",
+  "muster": "[?&/](e|email|uid|user_?id|subscriber\\w*|recipient\\w*|contact_?id)=",
+  "schalter": "i"
+ },
+ "PIXEL_URL": {
+  "modul": "signals",
+  "muster": "google-analytics\\.com|/(g/)?collect\\b|/(wf/)?open(\\.gif|\\.png|\\b)|/pixel\\b|/beacon\\b|/track(ing)?/open|/imp(ression)?\\b",
+  "schalter": "i"
+ },
+ "PLATFORMS": {
+  "modul": "cardparser",
+  "woerter": [
+   "linkedin",
+   "facebook",
+   "instagram",
+   "twitter",
+   "x.com",
+   "github",
+   "bandcamp",
+   "researchgate",
+   "slack",
+   "discord"
+  ]
+ },
+ "PROMO_RE": {
+  "modul": "cardparser",
+  "muster": "\\b(sale|rabatt\\w*|discount|angebot\\w*|offer|deal|gutschein\\w*|coupon|promo|black friday|cyber monday|gratis|free trial|win\\b|gewinn\\w*|sichere dir|sichern|save \\d|% off|off your|bonus|limited time|nur noch|last (chance|call)|jetzt kaufen|shop now|claim)\\b",
+  "schalter": "i"
+ },
+ "PX_ATTR_RE": {
+  "modul": "cardparser",
+  "muster": "^(\\d+)(px)?$",
+  "schalter": ""
+ },
+ "SAFE_HEAD": {
+  "modul": "build_cards",
+  "text": "<meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\">"
+ },
+ "SOCIAL_RE": {
+  "modul": "cardparser",
+  "muster": "facebook|twitter|instagram|linkedin|youtube|tiktok|pinterest|icon|social|badge|appstore|app-store|google-play|googleplay",
+  "schalter": "i"
+ },
+ "STYLE_FLUID_RE": {
+  "modul": "cardparser",
+  "muster": "(?:max-)?width:100%",
+  "schalter": ""
+ },
+ "STYLE_HEIGHT_RE": {
+  "modul": "cardparser",
+  "muster": "height:(\\d+)px",
+  "schalter": ""
+ },
+ "STYLE_WIDTH_RE": {
+  "modul": "cardparser",
+  "muster": "(?<![-\\w])width:(\\d+)px",
+  "schalter": ""
+ },
+ "TAG_RE": {
+  "modul": "cardparser",
+  "muster": "</?[a-zA-Z][^>]{0,200}>",
+  "schalter": ""
+ },
+ "TAX_BEFORE_RE": {
+  "modul": "cardparser",
+  "muster": "(vat|mwst|ust|tva|tax|steuer|zins\\w*|interest)\\W{0,4}$",
+  "schalter": "i"
+ },
+ "TRACK_HOST": {
+  "modul": "signals",
+  "muster": "(^|\\.)(click|clicks|track|trk|trck|links?|email|e|go|ct|r|mandrillapp|sendgrid|list-manage|mailchimp|klclick\\d*|klaviyo|hubspot\\w*|sailthru|mcsv|exacttarget|sfmc|cheetahmail|rs6|emltrk|ngrok|customeriomail|braze|bnc|iterable|marketo|mkto)\\.",
+  "schalter": "i"
+ },
+ "TRACK_PARAM": {
+  "modul": "signals",
+  "muster": "[?&](utm_|mc_eid|_hsenc|mkt_tok|sc_|ref=)",
+  "schalter": ""
+ },
+ "TTL_RE": {
+  "modul": "cardparser",
+  "muster": "(?:expires?|expire|l\u00e4uft|g\u00fcltig|valid|valable)\\D{0,25}?(\\d{1,3})\\s*(?:min|minutes|minuten)\\b",
+  "schalter": "i"
+ },
+ "TXN_RE": {
+  "modul": "cardparser",
+  "muster": "\\b(order|bestell\\w*|receipt|beleg|(ab|beitrags|kunden|monats|jahres|strom|gas|teil|schluss)?rechnung(en|sbetrag|snummer)?|invoice|accus[\u00e9e] de r[\u00e9e]ception|eingangsbest[\u00e4a]tigung|justificatif|mot de passe|virement|relev[\u00e9e] de compte|booking|buchung\\w*|reservation|reservierung\\w*|itinerary|boarding|shipped|versand\\w*|versendet|delivery|lieferung\\w*|zahlung\\w*|payment|passwort|password|verification|verify|best[a\u00e4]tig\\w*|your code|security code|sign[- ]?in|login|anmeld\\w*|commande|facture|livraison|exp[\u00e9e]di\\w*|paiement)\\b",
+  "schalter": "i"
+ },
+ "UNSUB_RE": {
+  "modul": "cardparser",
+  "muster": "unsubscribe|abmelden|abbestellen|austragen|d[\u00e9e]sinscri|opt[- ]?out|preferences",
+  "schalter": "i"
+ },
+ "URL_IN_TEXT_RE": {
+  "modul": "cardparser",
+  "muster": "\\(\\s*https?://\\S+\\s*\\)?|https?://\\S+\\s*\\)?",
+  "schalter": ""
+ },
+ "WELCOME_SUBJ": {
+  "modul": "signals",
+  "muster": "\\b(willkommen|welcome|bienvenue|danke f[u\u00fc]r deine anmeldung|thanks? for (signing up|subscribing)|you'?re (in|subscribed|on the list)|du bist dabei)\\b",
+  "schalter": "i"
+ },
+ "WS_RE": {
+  "modul": "cardparser",
+  "muster": "\\s+",
+  "schalter": ""
+ },
+ "YEAR_RE": {
+  "modul": "cardparser",
+  "muster": "(19|20)\\d{2}",
+  "schalter": ""
+ },
+ "ZIP5_RE": {
+  "modul": "cardparser",
+  "muster": "\\d{5}",
+  "schalter": ""
+ },
+ "_COMMENT_END": {
+  "modul": "build_cards",
+  "muster": "--!?>",
+  "schalter": ""
+ },
+ "_CSS_DATA_URL": {
+  "modul": "build_cards",
+  "muster": "(^|[^a-z0-9_])url[ \\t\\n\\f\\r]*\\([ \\t\\n\\f\\r]*[\\\"']?[ \\t\\n\\f\\r]*data:image/",
+  "schalter": ""
+ },
+ "_CSS_ESC": {
+  "modul": "build_cards",
+  "muster": "\\\\(?:([0-9a-fA-F]{1,6})(?:\\r\\n|[ \\t\\n\\f\\r])?|([^\\n\\r\\f]))",
+  "schalter": ""
+ },
+ "_CSS_FORBIDDEN": {
+  "modul": "build_cards",
+  "muster": "(^|[^a-z0-9_])(?:url|src|image|image-set|cross-fade|element|paint|expression)[ \\t\\n\\f\\r]*\\(|@import|@namespace|-moz-binding|behavior[ \\t\\n\\f\\r]*:|javascript:",
+  "schalter": ""
+ },
+ "_ENT_RE": {
+  "modul": "build_cards",
+  "muster": "&(?:#([xX][0-9a-fA-F]{1,10}|[0-9]{1,12});?|([A-Za-z]+);)",
+  "schalter": ""
+ },
+ "_HREF_OK": {
+  "modul": "build_cards",
+  "muster": "(?:https?:|mailto:|tel:|#)",
+  "schalter": "i"
+ },
+ "_nicht_exportiert": [
+  "signals.unsub_header: <(https?://[^>]+)> und <(mailto:[^>]+)>, findall",
+  "signals._int: \\s*(\\d+), match",
+  "signals.footer_sentence: \\s+ -> ' '",
+  "signals.auth_results: \\b(spf|dmarc)=(\\w+) (aus f-String), @([\\w.-]+), \\bdkim=(\\w+)[^;]*?header\\.[id]=@?([\\w.-]+)",
+  "build_cards: Mengen RAW_TEXT, FOREIGN, SKIP_TREE, VOID_OK, OK_TAGS, OK_ATTRS, ENTITIES und Muster _ENT_RE, _HREF_OK, _CSS_* (entschaerfen)"
+ ]
+}

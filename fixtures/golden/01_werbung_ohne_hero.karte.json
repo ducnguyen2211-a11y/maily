@@ -1,0 +1,49 @@
+{
+ "accent": "#3bd671",
+ "brand": "Demo Monitor",
+ "code": false,
+ "code_ttl_min": null,
+ "code_value": null,
+ "conf": "high",
+ "cta": {
+  "color": "#3bd671",
+  "href": "https://x.example/c",
+  "text": "Claim 30% off before December 1"
+ },
+ "expiry": "until Tuesday, December 1",
+ "hero": null,
+ "offer": "30% off",
+ "personal": false,
+ "preheader": true,
+ "scores": {
+  "INFORMATION": 0.0,
+  "TRANSAKTION": -2.0,
+  "WERBUNG": 5.0
+ },
+ "signals": {
+  "auth": {
+   "all_pass": false,
+   "dkim": null,
+   "dmarc": null,
+   "spf": null
+  },
+  "consent_trace": null,
+  "footer_sentence": "You are receiving this email because you signed up at demo-monitor.example on 3 Nov 2025.",
+  "tracking": {
+   "links": 2,
+   "pixel_present": true,
+   "pixels": 1,
+   "tracked_links": 0
+  },
+  "unsub_header": {
+   "http": "https://x.example/unsub?u=1",
+   "mailto": "mailto:unsub@demo-monitor.example",
+   "one_click": true,
+   "present": true
+  }
+ },
+ "teaser": "Get set up with 30% off before Tuesday night.",
+ "title": "Cyber Monday is here. Your offer ends tomorrow.",
+ "type": "WERBUNG",
+ "unsub": true
+}

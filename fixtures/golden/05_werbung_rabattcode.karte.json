@@ -1,0 +1,53 @@
+{
+ "accent": "#fb923c",
+ "brand": "Beispiel-Shop",
+ "code": false,
+ "code_ttl_min": null,
+ "code_value": null,
+ "conf": "high",
+ "cta": {
+  "color": "#fb923c",
+  "href": "https://x.example/s",
+  "text": "Zum Shop"
+ },
+ "expiry": "Gültig bis 7. Dezember",
+ "hero": {
+  "conf": "high",
+  "src": "https://x.example/banner.jpg",
+  "width": 600
+ },
+ "offer": "20 %",
+ "personal": false,
+ "preheader": true,
+ "scores": {
+  "INFORMATION": 0.5,
+  "TRANSAKTION": 0.0,
+  "WERBUNG": 5.0
+ },
+ "signals": {
+  "auth": {
+   "all_pass": false,
+   "dkim": null,
+   "dmarc": null,
+   "spf": null
+  },
+  "consent_trace": null,
+  "footer_sentence": null,
+  "tracking": {
+   "links": 2,
+   "pixel_present": true,
+   "pixels": 1,
+   "tracked_links": 0
+  },
+  "unsub_header": {
+   "http": null,
+   "mailto": null,
+   "one_click": false,
+   "present": false
+  }
+ },
+ "teaser": "Nur noch zwei Tage, sichere dir deinen Rabatt",
+ "title": "Winter-Sale: 20 % auf alles",
+ "type": "WERBUNG",
+ "unsub": true
+}

@@ -1,0 +1,22 @@
+{
+ "absender": "hello@maisonlumen.example",
+ "anhaenge": [],
+ "datum": 1796374800000,
+ "eingabe": {
+  "display_name": "Maison Lumen",
+  "headers": {
+   "content-type": "multipart/alternative; boundary=\"=_08_0\"",
+   "date": "Fri, 04 Dec 2026 09:00:00 +0000",
+   "from": "Maison Lumen <hello@maisonlumen.example>",
+   "list-unsubscribe": "<https://maisonlumen.example/unsub?u=1>",
+   "mime-version": "1.0",
+   "subject": "Willkommen bei Maison Lumen",
+   "to": "test@example.com"
+  },
+  "html": "<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">Schön, dass du dabei bist</div><img src=\"https://maisonlumen.example/hero.jpg\" alt=\"Kollektion\" width=\"600\" height=\"300\"><h2>Willkommen in unserer Welt aus Licht</h2><p>Ab jetzt bekommst du Neuheiten und Geschichten aus unserer Werkstatt. Wir freuen uns, dass du dabei bist und zeigen dir, wie unsere Leuchten entstehen.</p><table><tr><td style=\"background-color:#8a2d3b;padding:12px 30px\"><a href=\"https://click.maisonlumen.example/r?u=1&utm_source=nl\" style=\"color:#fff\">Zur Kollektion</a></td></tr></table><p style=\"font-size:11px\">Du erhältst diese E-Mail, weil du dich am 3.11.2025 auf maisonlumen.example für unseren Newsletter angemeldet hast.</p><table><tr><td style=\"font-size:12px\"><a href=\"https://x.example/unsub\">Unsubscribe</a> · Musterstraße 1</td></tr></table><img src=\"https://track.mailer.example/o.gif?id=abc\" width=\"1\" height=\"1\" alt=\"\">\n",
+  "sender": "hello@maisonlumen.example",
+  "subject": "Willkommen bei Maison Lumen",
+  "text": "Willkommen in unserer Welt aus Licht. Du erhältst diese E-Mail, weil du dich am 3.11.2025 auf maisonlumen.example für unseren Newsletter angemeldet hast.\n\nAbmelden: https://x.example/unsub\n"
+ },
+ "inline": []
+}

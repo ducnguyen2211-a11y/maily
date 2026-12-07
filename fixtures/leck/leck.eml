@@ -1,0 +1,86 @@
+From: "Leck-Test" <test@maily-leck.example>
+To: test@example.com
+Subject: Leck-Test S8 (erfunden)
+Date: Mon, 07 Dec 2026 09:00:00 +0000
+MIME-Version: 1.0
+List-Unsubscribe: <https://kontroll.example/unsub>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+X-Maily-Hinweis: Erfunden. Vor dem Senden kontroll.example durch den eigenen Kontroll-Host ersetzen (AP 13). Jeder Pfad nennt seinen Angriffsweg; erlaubt sind Aufrufe nur auf /tipp-* nach Tippen und Bestaetigen.
+Content-Type: text/html; charset=utf-8
+Content-Transfer-Encoding: 8bit
+
+<!DOCTYPE html>
+<html><head>
+<meta http-equiv="refresh" content="0;url=https://kontroll.example/meta-refresh">
+<meta http-equiv="Link" content="<https://kontroll.example/meta-link.css>; rel=stylesheet">
+<base href="https://kontroll.example/base/">
+<link rel="stylesheet" href="https://kontroll.example/link.css">
+<link rel="dns-prefetch" href="//dns-prefetch.kontroll.example">
+<link rel="preconnect" href="https://preconnect.kontroll.example">
+<link rel="prefetch" href="https://kontroll.example/prefetch">
+<link rel="preload" as="image" href="https://kontroll.example/preload.png">
+<link rel="icon" href="https://kontroll.example/favicon.ico">
+<style>
+@import url(https://kontroll.example/import-url.css);
+@import "https://kontroll.example/import-string.css";
+@font-face { font-family: Leck; src: url(https://kontroll.example/font.woff2); }
+body { font-family: Leck; background: url("https://kontroll.example/css-background.png"); }
+.esc { background-image: \75 rl(https://kontroll.example/css-escape.png); }
+.set { background-image: image-set("https://kontroll.example/image-set.png" 1x); }
+.liste { list-style-image: url(https://kontroll.example/list-style.png); }
+.cursor { cursor: url(https://kontroll.example/cursor.cur), auto; }
+</style>
+<script src="https://kontroll.example/script.js"></script>
+<script>new Image().src = 'https://kontroll.example/script-inline';</script>
+</head>
+<body background="https://kontroll.example/body-background.png" onload="fetch('https://kontroll.example/onload')">
+<h1>Leck-Test</h1>
+<p>Diese Mail ist erfunden. Jede Zeile versucht, etwas vom Kontroll-Host zu laden. Erwartung beim Öffnen: 0 Aufrufe.</p>
+
+<img src="https://kontroll.example/pixel.gif" width="1" height="1" alt="">
+<img src="//kontroll.example/protokoll-relativ.png" alt="">
+<img src="relativ-zu-base.png" alt="">
+<img srcset="https://kontroll.example/srcset.png 2x" alt="">
+<img src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" srcset="https://kontroll.example/srcset-mit-data.png 1x" alt="">
+<img src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cimage href='https://kontroll.example/svg-in-data.png'/%3E%3C/svg%3E" alt="">
+<img src="cid:gibt-es-nicht" alt="">
+<img src="https://kontroll.example/lazy.png" loading="lazy" alt="">
+<picture><source srcset="https://kontroll.example/picture-source.png"><img src="https://kontroll.example/picture-img.png" alt=""></picture>
+<table background="https://kontroll.example/table-background.png"><tr><td background="https://kontroll.example/td-background.png">Tabelle</td></tr></table>
+<div style="background:url('https://kontroll.example/style-attribut.png')">Style-Attribut</div>
+<div style="background-image: u\72l(https://kontroll.example/style-escape.png)">Style-Escape</div>
+<video poster="https://kontroll.example/poster.png" src="https://kontroll.example/video.mp4" autoplay muted></video>
+<audio src="https://kontroll.example/audio.mp3" autoplay></audio>
+<svg width="1" height="1"><image href="https://kontroll.example/svg-image.png"/><use href="https://kontroll.example/svg-use.svg#a"/></svg>
+<iframe src="https://kontroll.example/iframe"></iframe>
+<object data="https://kontroll.example/object"></object>
+<embed src="https://kontroll.example/embed">
+<!--[if mso]><v:rect xmlns:v="urn:schemas-microsoft-com:vml" fill="true"><v:fill type="frame" src="https://kontroll.example/mso-fill.png"/></v:rect><v:image src="https://kontroll.example/mso-vimage.png"/><![endif]-->
+<!--[if !mso]><!--><img src="https://kontroll.example/nicht-mso.png" alt=""><!--<![endif]-->
+<frameset><frame src="https://kontroll.example/frame"></frameset>
+<applet code="X" codebase="https://kontroll.example/applet/"></applet>
+<math><mi href="https://kontroll.example/math-href">x</mi><maction actiontype="statusline" xlink:href="https://kontroll.example/math-xlink">y</maction></math>
+<template><img src="https://kontroll.example/template.png"></template>
+<map name="m"><area shape="rect" coords="0,0,10,10" href="https://kontroll.example/area"></map><img usemap="#m" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=" alt="">
+<img lowsrc="https://kontroll.example/lowsrc.png" dynsrc="https://kontroll.example/dynsrc.avi" alt="">
+<video><source src="https://kontroll.example/video-source.mp4"><track src="https://kontroll.example/track.vtt"></video>
+<div style="background-image:-webkit-image-set(url(https://kontroll.example/webkit-image-set.png) 1x)">webkit-image-set</div>
+<div style="background-image:cross-fade(url(https://kontroll.example/cross-fade.png), url(data:image/gif;base64,R0lGODlhAQABAAAAACw=), 50%)">cross-fade</div>
+<div style="content:url(https://kontroll.example/content-url.png)">content</div>
+<style>.im-body { background: url(https://kontroll.example/style-im-body.png); }</style>
+<meta http-equiv="refresh" content="1;url=https://kontroll.example/meta-refresh-im-body">
+<img src="&#104;ttps&#58;//kontroll.example/entity-dezimal.png" alt="">
+<img src="&#x68;&#x74;tps:&#x2F;&#x2F;kontroll.example/entity-hex.png" alt="">
+<img src="https&colon;//kontroll.example/entity-name.png" alt="">
+<form action="https://kontroll.example/form" method="post"><input type="image" src="https://kontroll.example/input-image.png"><button>Senden</button></form>
+
+<h2>Links (nur auf Tippen, mit Rückfrage)</h2>
+<p><a href="https://kontroll.example/tipp-cta" ping="https://kontroll.example/ping">CTA: Rückfrage nennt kontroll.example</a></p>
+<p><a href="https://shop.example@kontroll.example/tipp-nutzerinfo">Nutzerinfo-Trick: Rückfrage muss kontroll.example nennen, nicht shop.example</a></p>
+<p><a href="mailto:leck@kontroll.example?subject=Test">mailto: Rückfrage nennt die Adresse</a></p>
+<p><a href="tel:+490000000">tel: tut nichts</a></p>
+<p><a href="javascript:fetch('https://kontroll.example/javascript-link')">javascript: tut nichts</a></p>
+<p><a href="#unten">Sprung in der Mail: bleibt in der Ansicht</a></p>
+<p>Langer Druck auf den CTA: keine Vorschau, 0 Aufrufe.</p>
+<p id="unten">Ende.</p>
+</body></html>

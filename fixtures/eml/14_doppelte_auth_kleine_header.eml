@@ -1,0 +1,41 @@
+From: Kassenbank Magazin <magazin@kassenbank.example>
+To: test@example.com
+Date: Wed, 02 Dec 2026 03:00:00 +0000
+Subject: Kassenbank Magazin: =?utf-8?q?f=C3=BCnf_Tipps_f=C3=BCr?= den
+ Jahreswechsel
+Authentication-Results: mx.google.com; dkim=fail header.i=@kassenbank.example
+ header.s=k1; spf=pass smtp.mailfrom=kassenbank.example; dmarc=fail
+ header.from=kassenbank.example
+list-unsubscribe: <https://kassenbank.example/nl/abmelden?k=14>
+list-unsubscribe-post: List-Unsubscribe=One-Click
+Authentication-Results: mx.google.com; dkim=pass header.i=@kassenbank.example
+ header.s=k1; spf=pass smtp.mailfrom=kassenbank.example; dmarc=pass
+ header.from=kassenbank.example
+MIME-Version: 1.0
+Content-Type: multipart/alternative; boundary="=_14_0"
+
+--=_14_0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Freibetr=C3=A4ge pr=C3=BCfen, Dauerauftr=C3=A4ge anpassen, Unterlagen sortier=
+en: unsere Redaktion hat zusammengestellt, was vor dem 31. Dezember sinnvoll =
+ist.
+
+Abmelden: https://x.example/unsub
+
+--=_14_0
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<div style=3D"display:none;max-height:0;overflow:hidden;mso-hide:all">Was sic=
+h 2027 bei Freibetr=C3=A4gen und Fristen =C3=A4ndert</div><h2>F=C3=BCnf Tipps=
+ f=C3=BCr den Jahreswechsel</h2><p>Freibetr=C3=A4ge pr=C3=BCfen, Dauerauftr=
+=C3=A4ge anpassen, Unterlagen sortieren: unsere Redaktion hat zusammengestell=
+t, was vor dem 31. Dezember sinnvoll ist und was warten kann.</p><table><tr><=
+td style=3D"font-size:12px"><a href=3D"https://x.example/unsub">Unsubscribe</=
+a> =C2=B7 Musterstra=C3=9Fe 1</td></tr></table><img src=3D"https://track.mail=
+er.example/o.gif?id=3Dabc" width=3D"1" height=3D"1" alt=3D"">
+
+--=_14_0--

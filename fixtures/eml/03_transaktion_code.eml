@@ -1,11 +1,11 @@
 From: Beispiel Login <noreply@auth.beispiel.example>
 To: test@example.com
+Date: Sun, 06 Dec 2026 06:00:00 +0000
 Subject: Dein =?utf-8?q?Best=C3=A4tigungscode?=
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
- boundary="===============6265294002294054047=="
+Content-Type: multipart/alternative; boundary="=_03_0"
 
---===============6265294002294054047==
+--=_03_0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
@@ -13,7 +13,7 @@ Hallo,
 
 Dein Bestätigungscode lautet 482913. Er ist 10 Minuten gültig.
 
---===============6265294002294054047==
+--=_03_0
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
@@ -22,4 +22,4 @@ MIME-Version: 1.0
 82913</b>. Er ist 10 Minuten g=C3=BCltig.</td></tr><tr><td>Wenn du das nicht =
 warst, ignoriere diese Mail.</td></tr></table>
 
---===============6265294002294054047==--
+--=_03_0--

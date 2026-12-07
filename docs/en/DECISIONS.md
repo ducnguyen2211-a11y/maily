@@ -48,14 +48,18 @@ Product and technical decisions behind maily, with the trade-off behind each one
 | Dec 2026 | Always report **how often** a signal occurs, not just accuracy | A screen for consent traces only works if the traces exist | Some planned screens may be cut |
 | Dec 2026 | Invented fixtures test mechanics only; 100 % on them proves nothing | Real quality only shows on real email | Two test sets to maintain |
 | Dec 2026 | Gmail's own categories (Promotions etc.) are a comparison value, never the decision | They are not error-free | Own rules for everything |
+| 2026-12-07 | Fresh evaluation set labelled blind by three models (majority), not by me | Labelling 181 emails by hand is slow, and the rules were already tuned on my hand-labelled sets | Model labels can share blind spots; disagreements are resolved by majority, not checked by me |
+| 2026-12-07 | "When in doubt, Everyday": low confidence and no `List-Unsubscribe` header → transactional | On fresh mail 31 % of Everyday emails landed in the Feed, almost all at low/mid confidence; the rule cuts that to 11 % on the held-out half | 4 of 18 Feed emails move to Everyday |
+| 2026-12-07 | Classifier deferred, not dropped | The cheap rule fixed most low-confidence errors; mid confidence (9 of 32 wrong) is the next lever | Still below the 90 % exit criterion |
+| 2026-12-07 | MCP server returns Everyday emails as classification only, URLs without query or fragment | A first review showed codes with spaces and reset tokens leaking through string redaction | Less detail for agents; the guarantee still depends on the type being right |
 | Dec 2026 | Exit criterion: if Feed/Everyday accuracy on fresh email stays below 90 %, or a login code lands in the Feed after two correction rounds, no more testers until the classifier question is settled | A clear stop rule beats hoping | The beta may stop early |
 
 ## Waiting for my decision
 
 | # | Question | Options | Default until decided |
 |---|---|---|---|
-| 1 | Test device and Apple account | iPhone, reusing the Apple developer account from OmniGoat, or start on Android | – |
-| 2 | One-time Google setup | Create the iOS client in the Google Cloud Console | Blocks WP 0 |
+| 1 | Test device and Apple account | **Decided 2026-12-07: iPhone**, reusing the Apple developer account from OmniGoat | – |
+| 2 | One-time Google setup | **Done 2026-12-07:** iOS client created | – |
 | 3 | Google consent screen | Switch to "In production" (unverified) after WP 0 to avoid signing in again every week | Testing mode |
 | 4 | Hero images | On by default (livelier feed; each brand sees one image fetch per device) or off (calmer, more private) | Off, with a switch |
 | 5 | Who uses v1 | Only me, or 20 testers straight away (this decides privacy policy, Apple beta review, encryption and platform) | – |

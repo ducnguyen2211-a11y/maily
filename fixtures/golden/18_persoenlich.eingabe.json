@@ -1,0 +1,24 @@
+{
+ "absender": "freund@gmail.com",
+ "anhaenge": [],
+ "datum": 1796050800000,
+ "eingabe": {
+  "display_name": "Jonas Berger",
+  "headers": {
+   "content-transfer-encoding": "7bit",
+   "content-type": "text/plain; charset=\"utf-8\"",
+   "date": "Mon, 30 Nov 2026 15:00:00 +0000",
+   "from": "Jonas Berger <freund@gmail.com>",
+   "in-reply-to": "<20261205.1@example.com>",
+   "message-id": "<CAJq7x3k9mPz1fA@mail.gmail.com>",
+   "mime-version": "1.0",
+   "subject": "Re: Samstag bei dir?",
+   "to": "test@example.com"
+  },
+  "html": "",
+  "sender": "freund@gmail.com",
+  "subject": "Re: Samstag bei dir?",
+  "text": "Hi,\n\nSamstag passt bei mir, ich bringe Kuchen mit. Kommt Mara auch?\n\nBis dann\nJonas\n"
+ },
+ "inline": []
+}

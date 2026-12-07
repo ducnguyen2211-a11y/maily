@@ -1,0 +1,49 @@
+{
+ "accent": "#b45309",
+ "brand": "Kerzenwerk Nord",
+ "code": false,
+ "code_ttl_min": null,
+ "code_value": null,
+ "conf": "high",
+ "cta": {
+  "color": "#b45309",
+  "href": "https://kerzenwerk.example/advent",
+  "text": "Jetzt sparen"
+ },
+ "expiry": "bis 24.12",
+ "hero": null,
+ "offer": "spare 15",
+ "personal": false,
+ "preheader": true,
+ "scores": {
+  "INFORMATION": 0.0,
+  "TRANSAKTION": -2.0,
+  "WERBUNG": 3.0
+ },
+ "signals": {
+  "auth": {
+   "all_pass": false,
+   "dkim": null,
+   "dmarc": null,
+   "spf": null
+  },
+  "consent_trace": null,
+  "footer_sentence": null,
+  "tracking": {
+   "links": 2,
+   "pixel_present": true,
+   "pixels": 1,
+   "tracked_links": 0
+  },
+  "unsub_header": {
+   "http": "https://kerzenwerk.example/u?id=10",
+   "mailto": null,
+   "one_click": true,
+   "present": true
+  }
+ },
+ "teaser": "„Advent“ – spare 15 € auf alle Bienenwachskerzen",
+ "title": "Advent: 15 € sparen – nur bis Heiligabend",
+ "type": "WERBUNG",
+ "unsub": true
+}

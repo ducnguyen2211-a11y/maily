@@ -1,0 +1,22 @@
+{
+ "absender": "programm@hafenkino.example",
+ "anhaenge": [],
+ "datum": 1796083200000,
+ "eingabe": {
+  "display_name": "Hafenkino",
+  "headers": {
+   "content-type": "multipart/alternative; boundary=\"=_17_0\"",
+   "date": "Tue, 01 Dec 2026 00:00:00 +0000",
+   "from": "Hafenkino <programm@hafenkino.example>",
+   "list-unsubscribe": "<https://hafenkino.example/abmelden>",
+   "mime-version": "1.0",
+   "subject": "Neu im Programm: Nordische Filmtage",
+   "to": "test@example.com"
+  },
+  "html": "<table><tr><td><img src=https://hafenkino.example/filmtage.jpg width=600 height=320 alt=Filmtage><tr><td><h2>Nordische Filmtage</h2><p>Zwölf Filme aus Island, Norwegen und Finnland, viele davon zum ersten Mal in Deutschland. An zwei Abenden sind die Regisseurinnen zu Gast.</div><p>Karten gibt es ab Montag an der Kasse.<table><tr><td style=\"font-size:12px\"><a href=https://x.example/unsub>Unsubscribe</a> · Musterstraße 1\n",
+  "sender": "programm@hafenkino.example",
+  "subject": "Neu im Programm: Nordische Filmtage",
+  "text": "Zwölf Filme aus Island, Norwegen und Finnland, viele davon zum ersten Mal in Deutschland. An zwei Abenden sind die Regisseurinnen zu Gast.\n\nUnsubscribe: https://x.example/unsub\n"
+ },
+ "inline": []
+}

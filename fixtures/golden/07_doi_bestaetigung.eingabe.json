@@ -1,0 +1,21 @@
+{
+ "absender": "hello@maisonlumen.example",
+ "anhaenge": [],
+ "datum": 1796407200000,
+ "eingabe": {
+  "display_name": "Maison Lumen",
+  "headers": {
+   "content-type": "multipart/alternative; boundary=\"=_07_0\"",
+   "date": "Fri, 04 Dec 2026 18:00:00 +0000",
+   "from": "Maison Lumen <hello@maisonlumen.example>",
+   "mime-version": "1.0",
+   "subject": "Bitte bestätige deine Anmeldung",
+   "to": "test@example.com"
+  },
+  "html": "<table><tr><td>Hallo, fast geschafft. Bitte bestätige deine E-Mail-Adresse, damit wir dir den Newsletter schicken dürfen.</td></tr><tr><td style=\"background-color:#8a2d3b;padding:12px 30px\"><a href=\"https://maisonlumen.example/confirm?t=1\" style=\"color:#fff\">Anmeldung bestätigen</a></td></tr></table>\n",
+  "sender": "hello@maisonlumen.example",
+  "subject": "Bitte bestätige deine Anmeldung",
+  "text": "Hallo, fast geschafft. Bitte bestätige deine E-Mail-Adresse.\n\nhttps://maisonlumen.example/confirm?t=1\n"
+ },
+ "inline": []
+}

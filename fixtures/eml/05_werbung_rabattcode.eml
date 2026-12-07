@@ -1,11 +1,11 @@
 From: Beispiel-Shop <hello@shop.example>
 To: test@example.com
+Date: Sat, 05 Dec 2026 12:00:00 +0000
 Subject: Winter-Sale: 20 % auf alles
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
- boundary="===============4895531491244062977=="
+Content-Type: multipart/alternative; boundary="=_05_0"
 
---===============4895531491244062977==
+--=_05_0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
@@ -13,7 +13,7 @@ Nutze den Code WINTER20 für 20 % Rabatt auf alles. Gültig bis 7. Dezember.
 
 Abmelden: https://x.example/unsub
 
---===============4895531491244062977==
+--=_05_0
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
@@ -29,4 +29,4 @@ e/unsub">Unsubscribe</a> =C2=B7 Musterstra=C3=9Fe 1</td></tr></table><img src=
 =3D"https://track.mailer.example/o.gif?id=3Dabc" width=3D"1" height=3D"1" alt=
 =3D"">
 
---===============4895531491244062977==--
+--=_05_0--

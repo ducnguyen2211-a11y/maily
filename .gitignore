@@ -1,6 +1,7 @@
 mails/
 *.eml
 !fixtures/eml/*.eml
+!fixtures/leck/*.eml
 parser/results.json
 __pycache__/
 .env
@@ -13,3 +14,5 @@ mails_api/
 CLAUDE.md
 skizzen/ref-*.png
 .hero/
+
+mails_p/

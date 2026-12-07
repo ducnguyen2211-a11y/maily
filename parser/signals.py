@@ -87,10 +87,20 @@ def consent_trace(subject, text):
 
 # --- Absender-Echtheit (aus dem Authentication-Results-Header des empfangenden Servers) ---
 def auth_results(headers):
-    ar = (headers.get("Authentication-Results") or "").lower()
+    """Nur Googles eigenes Prüfergebnis zählt (authserv-id mx.google.com): weitere Authentication-Results-Header
+    kann der Absender selbst mitschicken (RFC 8601 §5). DKIM zählt nur, wenn die signierende Domain zur From-Domain passt."""
+    ar = str(headers.get("Authentication-Results") or "").lower()
+    if not ar.strip().startswith("mx.google.com"):
+        ar = ""
     out = {}
-    for k in ("spf", "dkim", "dmarc"):
+    for k in ("spf", "dmarc"):
         m = re.search(rf"\b{k}=(\w+)", ar)
         out[k] = m.group(1) if m else None
+    frm = (re.search(r"@([\w.-]+)", str(headers.get("From") or "")) or [None, ""])[1].lower()
+    aligned = lambda d: bool(frm) and (frm == d or frm.endswith("." + d) or d.endswith("." + frm))
+    dk = [(r, d) for r, d in re.findall(r"\bdkim=(\w+)[^;]*?header\.[id]=@?([\w.-]+)", ar)]
+    out["dkim"] = ("pass" if any(r == "pass" and aligned(d) for r, d in dk)
+                   else "fremd" if any(r == "pass" for r, _ in dk)     # gültig signiert, aber von anderer Domain
+                   else dk[0][0] if dk else None)
     out["all_pass"] = all(out[k] == "pass" for k in ("spf", "dkim", "dmarc"))
     return out

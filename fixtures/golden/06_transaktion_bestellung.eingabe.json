@@ -1,0 +1,21 @@
+{
+ "absender": "orders@shop.example",
+ "anhaenge": [],
+ "datum": 1796439600000,
+ "eingabe": {
+  "display_name": "Beispiel-Shop",
+  "headers": {
+   "content-type": "multipart/alternative; boundary=\"=_06_0\"",
+   "date": "Sat, 05 Dec 2026 03:00:00 +0000",
+   "from": "Beispiel-Shop <orders@shop.example>",
+   "mime-version": "1.0",
+   "subject": "Deine Bestellung ist unterwegs",
+   "to": "test@example.com"
+  },
+  "html": "<table><tr><td>Deine Bestellung 48213 wurde versendet.</td></tr><tr><td>Voraussichtliche Lieferung: Mittwoch.</td></tr></table><img src=\"https://x.example/p1.jpg\" width=\"120\" height=\"120\"><table><tr><td style=\"font-size:12px\"><a href=\"https://x.example/unsub\">Unsubscribe</a> · Musterstraße 1</td></tr></table><img src=\"https://track.mailer.example/o.gif?id=abc\" width=\"1\" height=\"1\" alt=\"\">\n",
+  "sender": "orders@shop.example",
+  "subject": "Deine Bestellung ist unterwegs",
+  "text": "Deine Bestellung 48213 wurde versendet. Voraussichtliche Lieferung: Mittwoch.\n\nAbmelden: https://x.example/unsub\n"
+ },
+ "inline": []
+}

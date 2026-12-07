@@ -1,0 +1,23 @@
+{
+ "absender": "lena.vogel.briefe@gmail.com",
+ "anhaenge": [],
+ "datum": 1796018400000,
+ "eingabe": {
+  "display_name": "Lena Vogel",
+  "headers": {
+   "content-type": "multipart/alternative; boundary=\"=_19_0\"",
+   "date": "Mon, 30 Nov 2026 06:00:00 +0000",
+   "from": "Lena Vogel <lena.vogel.briefe@gmail.com>",
+   "list-unsubscribe": "<mailto:lena.vogel.briefe+unsub@gmail.com>",
+   "message-id": "<CAJq7x3k9mPz1fB@mail.gmail.com>",
+   "mime-version": "1.0",
+   "subject": "Lenas Wochenbrief: drei Fundstücke",
+   "to": "test@example.com"
+  },
+  "html": "<p>Diese Woche: ein Podcast über Bienen, ein Rezept für Linsensuppe und ein Foto vom Hafen.</p><table><tr><td style=\"font-size:12px\"><a href=\"https://x.example/unsub\">Abmelden</a></td></tr></table>\n",
+  "sender": "lena.vogel.briefe@gmail.com",
+  "subject": "Lenas Wochenbrief: drei Fundstücke",
+  "text": "Diese Woche: ein Podcast über Bienen, ein Rezept für Linsensuppe und ein Foto vom Hafen.\n\nAbmelden: https://x.example/unsub\n"
+ },
+ "inline": []
+}

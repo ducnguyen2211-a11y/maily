@@ -1,0 +1,53 @@
+{
+ "accent": "#8a2d3b",
+ "brand": "Maison Lumen",
+ "code": false,
+ "code_ttl_min": null,
+ "code_value": null,
+ "conf": "mid",
+ "cta": {
+  "color": "#8a2d3b",
+  "href": "https://click.maisonlumen.example/r?u=1&utm_source=nl",
+  "text": "Zur Kollektion"
+ },
+ "expiry": null,
+ "hero": {
+  "conf": "high",
+  "src": "https://maisonlumen.example/hero.jpg",
+  "width": 600
+ },
+ "offer": null,
+ "personal": false,
+ "preheader": true,
+ "scores": {
+  "INFORMATION": 2.5,
+  "TRANSAKTION": -2.0,
+  "WERBUNG": 0.0
+ },
+ "signals": {
+  "auth": {
+   "all_pass": false,
+   "dkim": null,
+   "dmarc": null,
+   "spf": null
+  },
+  "consent_trace": "welcome",
+  "footer_sentence": "Du erhältst diese E-Mail, weil du dich am 3.11.2025 auf maisonlumen.example für unseren Newsletter angemeldet hast.",
+  "tracking": {
+   "links": 2,
+   "pixel_present": true,
+   "pixels": 1,
+   "tracked_links": 1
+  },
+  "unsub_header": {
+   "http": "https://maisonlumen.example/unsub?u=1",
+   "mailto": null,
+   "one_click": false,
+   "present": true
+  }
+ },
+ "teaser": "Schön, dass du dabei bist",
+ "title": "Willkommen bei Maison Lumen",
+ "type": "INFORMATION",
+ "unsub": true
+}

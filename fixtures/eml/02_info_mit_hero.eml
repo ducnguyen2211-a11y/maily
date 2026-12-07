@@ -1,11 +1,11 @@
 From: Beat Hall <no-reply@mailing.beathall.example>
 To: test@example.com
+Date: Sun, 06 Dec 2026 15:00:00 +0000
 Subject: Neues Set aus Tokio ist online
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
- boundary="===============5060302690413239785=="
+Content-Type: multipart/alternative; boundary="=_02_0"
 
---===============5060302690413239785==
+--=_02_0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 
@@ -16,7 +16,7 @@ d Mashups. Das komplette Set ist ab jetzt verf=C3=BCgbar.
 
 Abmelden: https://x.example/unsub
 
---===============5060302690413239785==
+--=_02_0
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
@@ -37,4 +37,4 @@ nsub">Unsubscribe</a> =C2=B7 Musterstra=C3=9Fe 1</td></tr></table><img src=3D=
 "https://track.mailer.example/o.gif?id=3Dabc" width=3D"1" height=3D"1" alt=3D=
 "">
 
---===============5060302690413239785==--
+--=_02_0--

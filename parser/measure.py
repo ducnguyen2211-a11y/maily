@@ -2,6 +2,7 @@
 
 Aufruf:  python3 -I measure.py ORDNER_MIT_EML labels.csv
 labels.csv Spalten: datei,typ,hero,preheader,code[,pixel,einwilligung,fusszeile,oneclick]
+  persoenlich: ja|nein (optional, leer = nicht gelabelt)
   pixel/fusszeile/oneclick: ja|nein    einwilligung: doi|welcome|keine   (die letzten vier Spalten sind optional)
   typ: WERBUNG|INFORMATION|TRANSAKTION
   hero/preheader/code: ja|nein   (Hero: 'unsicher' wird nur separat gezählt)
@@ -24,6 +25,7 @@ def main(folder, labels_csv):
     pre_ok = pre_n = code_ok = code_fp = code_fn = 0
     sigstat = defaultdict(lambda: {"tp": 0, "fp": 0, "fn": 0, "tn": 0})
     cover = defaultdict(int)
+    pers = {"tp": 0, "fp": 0, "fn": 0, "tn": 0}
     for r in rows:
         card = parse_eml(os.path.join(folder, r["datei"]))
         ok_type = card["type"] == r["typ"].strip().upper()
@@ -53,7 +55,11 @@ def main(folder, labels_csv):
                 c = sigstat[key]
                 c["tp"] += found and lab; c["fp"] += found and not lab
                 c["fn"] += (not found) and lab; c["tn"] += (not found) and not lab
-        bulk = card["type"] in ("WERBUNG", "INFORMATION")
+        if (r.get("persoenlich") or "").strip():
+            lab = yn(r["persoenlich"])
+            pers["tp"] += card["personal"] and lab; pers["fp"] += card["personal"] and not lab
+            pers["fn"] += (not card["personal"]) and lab; pers["tn"] += (not card["personal"]) and not lab
+        bulk = r["typ"].strip().upper() in ("WERBUNG", "INFORMATION")   # Label, nicht Parser: die Zweifelsregel hängt selbst am Abmelde-Header
         cover["bulk"] += bulk
         cover["mit_abmeldeheader"] += bulk and sig["unsub_header"]["present"]
         cover["mit_oneclick"] += bulk and sig["unsub_header"]["one_click"]
@@ -80,8 +86,9 @@ def main(folder, labels_csv):
         "konfidenz_high": f"{len(high)}/{n}",
         "genauigkeit_nur_high": round(sum(x["typ_ok"] for x in high) / len(high), 3) if high else None,
         "an_ki_weiterreichen": n - len(high),
+        **({"persoenlich": pers} if any(pers.values()) else {}),
         "signale_trefferqualitaet": {k: dict(v) for k, v in sigstat.items()},
-        "signale_haeufigkeit_in_deinen_mails": {"hinweis": "gezählt unter den vom Parser als WERBUNG/INFORMATION erkannten Mails ('bulk')", **dict(cover)},
+        "signale_haeufigkeit_in_deinen_mails": {"hinweis": "gezählt unter den als WERBUNG/INFORMATION gelabelten Mails ('bulk')", **dict(cover)},
     }
     out = {"summary": summary, "mails": res}
     json.dump(out, open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "results.json"), "w"), indent=2, ensure_ascii=False)

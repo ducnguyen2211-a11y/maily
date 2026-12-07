@@ -1,0 +1,22 @@
+{
+ "absender": "termine@praxis-lindqvist.example",
+ "anhaenge": [],
+ "datum": 1796148000000,
+ "eingabe": {
+  "display_name": "Praxis Dr. Lindqvist",
+  "headers": {
+   "content-transfer-encoding": "quoted-printable",
+   "content-type": "text/plain; charset=\"utf-8\"",
+   "date": "Tue, 01 Dec 2026 18:00:00 +0000",
+   "from": "\"Praxis Dr. Lindqvist\" <termine@praxis-lindqvist.example>",
+   "mime-version": "1.0",
+   "subject": "Terminbestätigung 12.01.",
+   "to": "test@example.com"
+  },
+  "html": "",
+  "sender": "termine@praxis-lindqvist.example",
+  "subject": "Terminbestätigung 12.01.",
+  "text": "Guten Tag,\n\nIhr Termin am 12.01. um 9:30 Uhr ist bestätigt. Bitte bringen Sie Ihre Versichertenkarte mit.\n\nPraxis Dr. Lindqvist\n"
+ },
+ "inline": []
+}

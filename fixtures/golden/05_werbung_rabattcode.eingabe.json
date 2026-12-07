@@ -1,0 +1,21 @@
+{
+ "absender": "hello@shop.example",
+ "anhaenge": [],
+ "datum": 1796472000000,
+ "eingabe": {
+  "display_name": "Beispiel-Shop",
+  "headers": {
+   "content-type": "multipart/alternative; boundary=\"=_05_0\"",
+   "date": "Sat, 05 Dec 2026 12:00:00 +0000",
+   "from": "Beispiel-Shop <hello@shop.example>",
+   "mime-version": "1.0",
+   "subject": "Winter-Sale: 20 % auf alles",
+   "to": "test@example.com"
+  },
+  "html": "<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">Nur noch zwei Tage, sichere dir deinen Rabatt</div><img src=\"https://x.example/banner.jpg\" alt=\"Winter Sale\" width=\"600\" height=\"300\"><p>Nutze den Code WINTER20 für 20 % Rabatt auf alles. Gültig bis 7. Dezember.</p><table><tr><td style=\"background-color:#fb923c;padding:12px 30px;border-radius:8px\"><a href=\"https://x.example/s\" style=\"color:#fff\">Zum Shop</a></td></tr></table><table><tr><td style=\"font-size:12px\"><a href=\"https://x.example/unsub\">Unsubscribe</a> · Musterstraße 1</td></tr></table><img src=\"https://track.mailer.example/o.gif?id=abc\" width=\"1\" height=\"1\" alt=\"\">\n",
+  "sender": "hello@shop.example",
+  "subject": "Winter-Sale: 20 % auf alles",
+  "text": "Nutze den Code WINTER20 für 20 % Rabatt auf alles. Gültig bis 7. Dezember.\n\nAbmelden: https://x.example/unsub\n"
+ },
+ "inline": []
+}

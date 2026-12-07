@@ -1,0 +1,22 @@
+{
+ "absender": "redaktion@radweg-magazin.example",
+ "anhaenge": [],
+ "datum": 1796245200000,
+ "eingabe": {
+  "display_name": "Radweg Magazin",
+  "headers": {
+   "content-type": "multipart/alternative; boundary=\"=_12_0\"",
+   "date": "Wed, 02 Dec 2026 21:00:00 +0000",
+   "from": "Radweg Magazin <redaktion@radweg-magazin.example>",
+   "list-unsubscribe": "<https://radweg-magazin.example/abmelden>",
+   "mime-version": "1.0",
+   "subject": "Winterreifen fürs Rad: was sie bringen",
+   "to": "test@example.com"
+  },
+  "html": "<html><header><img src=\"https://radweg-magazin.example/logo.png\" alt=\"Radweg Magazin Logo\" width=\"160\"></header><body><h1>Winterreifen fürs Rad</h1><p>Spikes, Lamellen oder einfach weniger Luftdruck? Wir haben drei Wochen lang verglichen, was bei Eis und Matsch wirklich hilft, und mit einer Werkstatt aus Leipzig über Fehler beim Wechsel gesprochen.</p><table><tr><td style=\"font-size:12px\"><a href=\"https://x.example/unsub\">Unsubscribe</a> · Musterstraße 1</td></tr></table><img src=\"https://track.mailer.example/o.gif?id=abc\" width=\"1\" height=\"1\" alt=\"\"></body></html>\n",
+  "sender": "redaktion@radweg-magazin.example",
+  "subject": "Winterreifen fürs Rad: was sie bringen",
+  "text": "Spikes, Lamellen oder einfach weniger Luftdruck? Wir haben drei Wochen lang verglichen, was bei Eis und Matsch wirklich hilft.\n\nAbmelden: https://x.example/unsub\n"
+ },
+ "inline": []
+}

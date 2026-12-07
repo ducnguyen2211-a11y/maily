@@ -1,11 +1,11 @@
 From: LinkedIn <notifications@em.linkedin.example>
 To: test@example.com
+Date: Sat, 05 Dec 2026 21:00:00 +0000
 Subject: Anna commented on your post
 MIME-Version: 1.0
-Content-Type: multipart/alternative;
- boundary="===============2718882461659192295=="
+Content-Type: multipart/alternative; boundary="=_04_0"
 
---===============2718882461659192295==
+--=_04_0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
 
@@ -13,7 +13,7 @@ Anna commented on your post. Reply to join the conversation.
 
 Unsubscribe: https://x.example/unsub
 
---===============2718882461659192295==
+--=_04_0
 Content-Type: text/html; charset="utf-8"
 Content-Transfer-Encoding: quoted-printable
 MIME-Version: 1.0
@@ -28,4 +28,4 @@ ont-size:12px"><a href=3D"https://x.example/unsub">Unsubscribe</a> =C2=B7 Mus=
 terstra=C3=9Fe 1</td></tr></table><img src=3D"https://track.mailer.example/o.=
 gif?id=3Dabc" width=3D"1" height=3D"1" alt=3D"">
 
---===============2718882461659192295==--
+--=_04_0--

@@ -1,0 +1,21 @@
+{
+ "absender": "noreply@auth.beispiel.example",
+ "anhaenge": [],
+ "datum": 1796536800000,
+ "eingabe": {
+  "display_name": "Beispiel Login",
+  "headers": {
+   "content-type": "multipart/alternative; boundary=\"=_03_0\"",
+   "date": "Sun, 06 Dec 2026 06:00:00 +0000",
+   "from": "Beispiel Login <noreply@auth.beispiel.example>",
+   "mime-version": "1.0",
+   "subject": "Dein Bestätigungscode",
+   "to": "test@example.com"
+  },
+  "html": "<table><tr><td>Hallo,</td></tr><tr><td>Dein Bestätigungscode lautet <b>482913</b>. Er ist 10 Minuten gültig.</td></tr><tr><td>Wenn du das nicht warst, ignoriere diese Mail.</td></tr></table>\n",
+  "sender": "noreply@auth.beispiel.example",
+  "subject": "Dein Bestätigungscode",
+  "text": "Hallo,\n\nDein Bestätigungscode lautet 482913. Er ist 10 Minuten gültig.\n"
+ },
+ "inline": []
+}

@@ -1,0 +1,656 @@
+[
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img src=\"https://t.example/p.gif\">",
+  "name": "img https"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<IMG SRC=\"HTTPS://t.example/p.gif\">",
+  "name": "img GROSS"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img src=\"&#x68;ttps://t.example/p.gif\">",
+  "name": "img entity hex"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img src=\"&#104;ttps://t.example/p.gif\">",
+  "name": "img entity dez"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img src=\"&#x68ttps://t.example/p.gif\">",
+  "name": "img entity ohne Semikolon"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img src=\"&amp;#x68;ttps://t.example/p.gif\">",
+  "name": "img entity doppelt"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img src=\"  \n\th\tt\nt\tps://t.example/p.gif  \">",
+  "name": "img Umbruch und Tab im Schema"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img src=\"//t.example/p.gif\">",
+  "name": "img protokollrelativ"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img width=\"1\"></body></html>",
+  "html": "<img src=//t.example/p.gif width=1>",
+  "name": "img unquoted //"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img width=\"1\" height=\"1\"></body></html>",
+  "html": "<img src=https://t.example/p.gif width=1 height=1>",
+  "name": "img unquoted https"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img/src=\"https://t.example/p.gif\">",
+  "name": "img Slash statt Leerzeichen"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img\nsrc=\"https://t.example/p.gif\">",
+  "name": "img Umbruch statt Leerzeichen"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img src=\"data:image/png;base64,AAAA\"></body></html>",
+  "html": "<img src=\"data:image/png;base64,AAAA\" src=\"https://t.example/p.gif\">",
+  "name": "img doppeltes src, erstes zaehlt"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img src=\"https://t.example/p.gif\" src=\"data:image/png;base64,AAAA\">",
+  "name": "img doppeltes src, erstes remote"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img alt=\"a\"></body></html>",
+  "html": "<img srcset=\"https://t.example/a.png 1x, https://t.example/b.png 2x\" alt=\"a\">",
+  "name": "img srcset"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img src=\"data:image/png;base64,AAAA\"></body></html>",
+  "html": "<picture><source srcset=\"https://t.example/a.webp\" type=\"image/webp\"><img src=\"data:image/png;base64,AAAA\"></picture>",
+  "name": "picture source"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img src=\"data:image/png;base64,AAAA\"></body></html>",
+  "html": "<img lowsrc=\"https://t/a\" dynsrc=\"https://t/b\" longdesc=\"https://t/c\" data-src=\"https://t/d\" src=\"data:image/png;base64,AAAA\">",
+  "name": "img lowsrc dynsrc longdesc"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img src=\"x\" onerror=\"fetch('https://t.example')\" onload=alert(1)>",
+  "name": "img on-Handler"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img src=\"data:image/png;base64,AAAA\" alt=\"ok\" width=\"10\"></body></html>",
+  "html": "<img src=\"data:image/png;base64,AAAA\" alt=\"ok\" width=\"10\">",
+  "name": "img data png bleibt"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img src=\"data:image/svg+xml;utf8,&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot;/&gt;\"></body></html>",
+  "html": "<img src=\"data:image/svg+xml;utf8,&lt;svg xmlns=&quot;http://www.w3.org/2000/svg&quot;/&gt;\">",
+  "name": "img data svg bleibt"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img src=\"data:text/html,<script>1</script>\">",
+  "name": "img data html faellt"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img src=\"cid:abc@x\">",
+  "name": "img cid ohne Zuordnung"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img src=\"data:image/png;base64,AAAA\"></body></html>",
+  "html": "<img src=\"https://cdn.example/h.jpg?a=1&amp;b=2\">",
+  "lokal": {
+   "https://cdn.example/h.jpg?a=1&b=2": "data:image/png;base64,AAAA"
+  },
+  "name": "img lokal Hero mit Entity"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img src=\"data:image/png;base64,AAAA\"></body></html>",
+  "html": "<img src=\"cid:abc@x\">",
+  "lokal": {
+   "cid:abc@x": "data:image/png;base64,AAAA"
+  },
+  "name": "img lokal cid"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<img src=\"https://a.example/x.png\">",
+  "lokal": {
+   "https://a.example/x.png": "https://evil.example/y.png"
+  },
+  "name": "img lokal Wert nicht data"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img alt=\"&gt;\"></body></html>",
+  "html": "<img alt=\">\" src=\"https://t.example/p.gif\">",
+  "name": "img Attributwert mit >"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><a title=\"&quot;&gt;&lt;img src=https://t.example/p.gif&gt;\" href=\"https://shop.example/x\">Text</a></body></html>",
+  "html": "<a title='\"><img src=https://t.example/p.gif>' href=\"https://shop.example/x\">Text</a>",
+  "name": "img Attributwert mit Quote und Tag"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>a</p></body></html>",
+  "html": "<p>a</p><img src=\"https://t.example/p.gif",
+  "name": "img am Dateiende offen"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body></body></html>",
+  "html": "<img\u0000 src=\"https://t.example/p.gif\">",
+  "name": "img NUL im Namen"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body>x</body></html>",
+  "html": "<x-foo src=\"https://t.example/p.gif\" background=\"https://t.example/b.gif\">x</x-foo>",
+  "name": "unbekanntes Element mit src"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body>Los</body></html>",
+  "html": "<form action=\"https://t.example/s\" method=post><input type=image src=\"https://t.example/p.gif\"><button formaction=\"https://t.example/f\">Los</button></form>",
+  "name": "input image"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body></body></html>",
+  "html": "<video poster=\"https://t.example/p.jpg\" src=\"https://t.example/v.mp4\"><source src=\"https://t.example/v.webm\"><track src=\"https://t.example/t.vtt\"></video><audio src=\"https://t.example/a.mp3\"></audio>",
+  "name": "video audio source"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><table><tr><td bgcolor=\"#eee\">x</td></tr></table></body></html>",
+  "html": "<table background=\"https://t.example/b.png\"><tr><td background=\"//t.example/c.png\" bgcolor=\"#eee\">x</td></tr></table>",
+  "name": "table background"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body bgcolor=\"#fff\" style=\";color:#111\"><p>x</p></body></html>",
+  "html": "<body background=\"https://t.example/b.png\" bgcolor=\"#fff\" style=\"background:url(https://t.example/b.png);color:#111\"><p>x</p></body>",
+  "name": "body background"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background:url(https://t.example/b.png)\">x</div>",
+  "name": "css url"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background:URL(https://t.example/b.png)\">x</div>",
+  "name": "css URL gross"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background: url( '//t.example/b.png' ) no-repeat\">x</div>",
+  "name": "css url quoted spaces"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background:\\75rl(https://t.example/b.png)\">x</div>",
+  "name": "css escape \\75rl"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background:\\000075rl(https://t.example/b.png)\">x</div>",
+  "name": "css escape lang"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background:u\\72l(https://t.example/b.png)\">x</div>",
+  "name": "css escape mitten"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background:ur\\6c(https://t.example/b.png)\">x</div>",
+  "name": "css escape Buchstabe"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background:\\55 RL(https://t.example/b.png)\">x</div>",
+  "name": "css escape Gross"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background:url\\28 https://t.example/b.png)\">x</div>",
+  "name": "css escape Klammer"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"background:u rl(https://t.example/b.png);color:red\">x</div></body></html>",
+  "html": "<div style=\"background:u/**/rl(https://t.example/b.png);color:red\">x</div>",
+  "name": "css Kommentar im Namen ist kein url"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background:&#117;rl(https://t.example/b.png)\">x</div>",
+  "name": "css Entity im Attribut"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background:url&lpar;https://t.example/b.png&rpar;\">x</div>",
+  "name": "css Entity Klammer"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background-image:image-set('https://t.example/a.png' 1x)\">x</div>",
+  "name": "css image-set"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background-image:-webkit-image-set(url(https://t.example/a.png) 1x)\">x</div>",
+  "name": "css webkit image-set"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background-image:\\69mage-set('https://t.example/a.png' 1x)\">x</div>",
+  "name": "css image-set escape"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\";;\">x</div></body></html>",
+  "html": "<div style=\"background:image('https://t/a');border-image:src('https://t/b');x:cross-fade(url(//t/c) 50%)\">x</div>",
+  "name": "css image src cross-fade"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><ul style=\"\"><li style=\";\">x</li></ul></body></html>",
+  "html": "<ul style=\"list-style:url(https://t/a.png)\"><li style=\"cursor:url(https://t/c.cur),auto;content:url(//t/d)\">x</li></ul>",
+  "name": "css list-style cursor content"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"background:url(data:image/png;base64,AAAA) no-repeat;color:#123\">x</div></body></html>",
+  "html": "<div style=\"background:url(data:image/png;base64,AAAA) no-repeat;color:#123\">x</div>",
+  "name": "css data url bleibt"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"background:url('data:image/png;base64,AAAA')\">x</div></body></html>",
+  "html": "<div style=\"background:url('data:image/png;base64,AAAA')\">x</div>",
+  "name": "css data url quoted bleibt"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\";color:red\">x</div></body></html>",
+  "html": "<div style=\"background:url(data:image/png;base64,AAAA),url(https://t.example/b.png);color:red\">x</div>",
+  "name": "css data und remote gemischt"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"content:';';;color:red\">x</div></body></html>",
+  "html": "<div style=\"content:';';background:url(//t.example/b.png);color:red\">x</div>",
+  "name": "css Strichpunkt in String"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"background:url(data:image/png;base64,AAAA);color:red\">x</div></body></html>",
+  "html": "<div style=\"background:url(data:image/png;base64,AAAA);color:red\">x</div>",
+  "name": "css Strichpunkt in data-url"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\";;;color:red\">x</div></body></html>",
+  "html": "<div style=\"behavior:url(x.htc);width:expression(alert(1));-moz-binding:url(x.xml#a);color:red\">x</div>",
+  "name": "css behavior expression binding"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><style>;; p{color:red}</style><p>x</p></body></html>",
+  "html": "<style>@import \"https://t.example/a.css\"; @import url(https://t.example/b.css); p{color:red}</style><p>x</p>",
+  "name": "style element import"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><style>;; p{color:red}</style></body></html>",
+  "html": "<style>@\\69mport \"https://t.example/a.css\"; @IMPORT'//t.example/b.css'; p{color:red}</style>",
+  "name": "style element import escape"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><style>@font-face{font-family:F;} p{font-family:F;color:red}</style></body></html>",
+  "html": "<style>@font-face{font-family:F;src:url(https://t.example/f.woff2) format(\"woff2\")} p{font-family:F;color:red}</style>",
+  "name": "style element font-face"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><style>@media (max-width:600px){.a{;color:red}.b{color:blue}}</style></body></html>",
+  "html": "<style>@media (max-width:600px){.a{background:url(//t.example/a.png);color:red}.b{color:blue}}</style>",
+  "name": "style element media verschachtelt"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><style> </style><img> */ p{color:red}<p>x</p></body></html>",
+  "html": "<style>/* </style><img src=\"https://t.example/p.gif\"> */ p{color:red}</style><p>x</p>",
+  "name": "style element Kommentar mit Schlusstag"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>a</p><style>p{color:red}</style><p>b</p></body></html>",
+  "html": "<p>a</p><style>p{color:red}</style><svg><style>@import \"https://t.example/s.css\"</style></svg><p>b</p>",
+  "name": "style element in body und svg"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>a</p><style>p{</style></body></html>",
+  "html": "<p>a</p><style>p{background:url(https://t.example/b.png",
+  "name": "style element unvollstaendig"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><style>p{color:red}\\3c /styleX> q{}</style></body></html>",
+  "html": "<style>p{color:red}</styleX> q{background:url(//t/a)}</style>",
+  "name": "style Schlusstag mit Endung"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><style>a[title=\"\\3c img src=https://t/a>\"]{color:red}</style></body></html>",
+  "html": "<style>a[title=\"<img src=https://t/a>\"]{color:red}</style>",
+  "name": "style kleiner-als"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<link rel=\"stylesheet\" href=\"https://t.example/a.css\"><p>x</p>",
+  "name": "link stylesheet"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body></body></html>",
+  "html": "<LINK rel=preload as=image href=https://t/a><link rel=\"prefetch\" href=\"//t/b\"><link rel=dns-prefetch href=\"//t/c\"><link rel=preconnect href=https://t><link rel=prerender href=//t/d><link rel=icon href=https://t/f>",
+  "name": "link preload prefetch preconnect"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<meta http-equiv=\"refresh\" content=\"0;url=https://t.example/\"><META HTTP-EQUIV=Refresh CONTENT=\"1; URL=//t.example/\"><p>x</p>",
+  "name": "meta refresh"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<meta http-equiv=\"Content-Security-Policy\" content=\"default-src *\"><p>x</p>",
+  "name": "meta CSP der Mail"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><a href=\"#a\">x</a></body></html>",
+  "html": "<base href=\"https://t.example/\"><base target=\"_top\"><a href=\"#a\">x</a>",
+  "name": "base href"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<script src=\"https://t.example/a.js\"></script><p>x</p>",
+  "name": "script src"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<script>fetch(\"https://t.example/\")</script><p>x</p>",
+  "name": "script inline"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<SCRIPT/src=https://t.example/a.js></SCRIPT ><p>x</p>",
+  "name": "script GROSS mit Slash"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<p>x</p><script>1; <img src=\"https://t.example/p.gif\">",
+  "name": "script offen bis Ende"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<script>a</scriptx><img src=\"https://t.example/p.gif\"></script><p>x</p>",
+  "name": "script Schlusstag mit Endung"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body>ipt>fetch(1)x</body></html>",
+  "html": "<scr<script>ipt>fetch(1)</script>x",
+  "name": "script verschachtelt getarnt"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<iframe src=\"https://t.example/\"></iframe><iframe srcdoc=\"&lt;img src=https://t.example/p.gif&gt;\"></iframe><p>x</p>",
+  "name": "iframe"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<object data=\"https://t.example/a.swf\"><param name=movie value=\"https://t.example/a.swf\"><embed src=\"https://t.example/a.swf\"></object><applet code=A codebase=\"https://t.example/\"></applet><embed src=\"//t/b\"><p>x</p>",
+  "name": "object embed applet"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body></body></html>",
+  "html": "<frameset><frame src=\"https://t.example/\"></frameset>",
+  "name": "frameset"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<textarea><img src=\"https://t.example/p.gif\"></textarea><title><img src=\"https://t.example/q.gif\"></title><xmp><img src=\"https://t.example/r.gif\"></xmp><noembed><img src=\"https://t/s\"></noembed><p>x</p>",
+  "name": "textarea title xmp noembed"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img><p>Bitte aktivieren</p></body></html>",
+  "html": "<noscript><img src=\"https://t.example/p.gif\"><p>Bitte aktivieren</p></noscript>",
+  "name": "noscript"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img></body></html>",
+  "html": "<plaintext><img src=\"https://t.example/p.gif\">",
+  "name": "plaintext"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<template><img src=\"https://t.example/p.gif\"></template><p>x</p>",
+  "name": "template"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>danach</p></body></html>",
+  "html": "<svg width=1 height=1><image href=\"https://t.example/p.gif\"/><image xlink:href=\"https://t.example/q.gif\"/><use href=\"https://t.example/s.svg#a\"/><feImage href=\"//t/f\"/></svg><p>danach</p>",
+  "name": "svg image"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body></body></html>",
+  "html": "<svg/onload=alert(1)><img src=\"https://t.example/p.gif\"><p>danach</p>",
+  "name": "svg selbstschliessend"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>danach</p></body></html>",
+  "html": "<svg><svg><image href=\"https://t/a\"/></svg><image href=\"https://t/b\"/></svg><p>danach</p>",
+  "name": "svg verschachtelt"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>danach</p></body></html>",
+  "html": "<svg><foreignObject><img src=\"https://t/a\"></foreignObject><style>@import \"//t/s.css\"</style></svg><p>danach</p>",
+  "name": "svg style und foreignObject"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>danach</p></body></html>",
+  "html": "<math><mglyph src=\"https://t.example/p.gif\"></mglyph><mi xlink:href=\"https://t/a\">x</mi></math><p>danach</p>",
+  "name": "math"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body>1Name<p>x</p></body></html>",
+  "html": "<form action=\"https://t.example/s\"><input name=a><select><option>1</option></select><label for=a>Name</label><p>x</p></form>",
+  "name": "form action"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><a href=\"https://shop.example/x\">Shop</a></body></html>",
+  "html": "<a ping=\"https://t.example/p\" href=\"https://shop.example/x\" target=_blank rel=noopener>Shop</a>",
+  "name": "a ping"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><a href=\"https://shop.example/x\" style=\"color:red;\">Shop</a></body></html>",
+  "html": "<a href=\"https://shop.example/x\" onclick=\"x()\" style=\"color:red;background:url(//t/a)\">Shop</a>",
+  "name": "a onclick style"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><a>a</a><a>b</a><a>c</a><a>d</a></body></html>",
+  "html": "<a href=\"javascript:alert(1)\">a</a><a href=\"JaVa\tScRiPt:alert(1)\">b</a><a href=\"&#x6A;avascript:alert(1)\">c</a><a href=\"java&Tab;script&colon;alert(1)\">d</a>",
+  "name": "href javascript"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><a>a</a><a>b</a><a>c</a><a>d</a><a>e</a><a>f</a></body></html>",
+  "html": "<a href=\"data:text/html,x\">a</a><a href=\"vbscript:x\">b</a><a href=\"cid:x\">c</a><a href=\"file:///etc/passwd\">d</a><a href=\"//t.example/x\">e</a><a href=\"/x\">f</a>",
+  "name": "href data vbscript cid file"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><a href=\"https://shop.example/x?a=1&amp;b=2\">a</a><a href=\"HTTP://shop.example/\">b</a><a href=\"mailto:hi@shop.example?subject=x\">c</a><a href=\"tel:+33123456789\">d</a><a href=\"#anker\">e</a></body></html>",
+  "html": "<a href=\"https://shop.example/x?a=1&amp;b=2\">a</a><a href=\"HTTP://shop.example/\">b</a><a href=\"mailto:hi@shop.example?subject=x\">c</a><a href=\"tel:+33123456789\">d</a><a href=\"#anker\">e</a>",
+  "name": "href erlaubt"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><a href=\"https://shop.example/x\">a</a><a href=\"https://shop.example/y\">b</a></body></html>",
+  "html": "<a href=\"&#x20;&#9;https&colon;//shop.example/x\">a</a><a href=' \nhttps://shop.example/y '>b</a>",
+  "name": "href Entity und Leerzeichen"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><a href=\"https://shop.example/x?a=1\">a</a></body></html>",
+  "html": "<a href=https://shop.example/x?a=1>a</a>",
+  "name": "href unquoted"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img src=\"data:image/png;base64,AAAA\"></body></html>",
+  "html": "<map name=m><area href=\"https://t.example/a\" shape=rect coords=\"0,0,1,1\"></map><img usemap=\"#m\" src=\"data:image/png;base64,AAAA\">",
+  "name": "area map"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<!--[if mso]><img src=\"https://t.example/p.gif\"><![endif]--><p>x</p>",
+  "name": "Kommentar Outlook"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img><p>x</p></body></html>",
+  "html": "<!--[if !mso]><!--><img src=\"https://t.example/p.gif\"><!--<![endif]--><p>x</p>",
+  "name": "Kommentar downlevel revealed"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img>--><p>x</p></body></html>",
+  "html": "<!--><img src=\"https://t.example/p.gif\">--><p>x</p>",
+  "name": "Kommentar kurz"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img><p>x</p></body></html>",
+  "html": "<!-- a --!><img src=\"https://t.example/p.gif\"><p>x</p>",
+  "name": "Kommentar mit --!>"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<p>x</p><!-- <img src=\"https://t.example/p.gif\">",
+  "name": "Kommentar offen"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body>]]><p>x</p></body></html>",
+  "html": "<!DOCTYPE html><![CDATA[<img src=\"https://t.example/p.gif\">]]><?xml version=\"1.0\"?><p>x</p>",
+  "name": "CDATA Doctype PI"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>a</a><img>b</p></body></html>",
+  "html": "<p>a</a x=\">\"><img src=\"https://t.example/p.gif\">b</p>",
+  "name": "Endtag mit Attribut-Quote"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>a<p>x</p></body></html>",
+  "html": "<p>a</ img src=\"https://t.example/p.gif\"><p>x</p>",
+  "name": "Endtag Muell"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>a &lt; b, &lt;3 und &lt;<img>c</p></body></html>",
+  "html": "<p>a < b, <3 und <<img src=\"https://t.example/p.gif\">c</p>",
+  "name": "kleiner-als im Text"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>a</p>&lt;</body></html>",
+  "html": "<p>a</p><",
+  "name": "kleiner-als am Ende"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>Tom &amp; Jerry &lt;b&gt; &euro; 5 &#8364;</p></body></html>",
+  "html": "<p>Tom &amp; Jerry &lt;b&gt; &euro; 5 &#8364;</p>",
+  "name": "Entities im Text bleiben"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body>&lt;\u017fcript src=\"https://t.example/a.js\">&lt;\uff49mg src=\"https://t.example/p.gif\"><p>x</p></body></html>",
+  "html": "<\u017fcript src=\"https://t.example/a.js\"></\u017fcript><\uff49mg src=\"https://t.example/p.gif\"><p>x</p>",
+  "name": "Unicode Tarnung"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><table bgcolor=\"#EEE\" width=\"100%\"><tr><td colspan=\"2\" style=\"COLOR:RED\">x</td></tr></table></body></html>",
+  "html": "<TABLE BGCOLOR=\"#EEE\" Width=100%><TR><TD ColSpan=2 STYLE=\"COLOR:RED\">x</TD></TR></TABLE>",
+  "name": "Gross-Klein bei Tags und Attributen"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body bgcolor=\"#fff\" class=\"b\"><style>p{color:red}</style><p>x</p></body></html>",
+  "html": "<!DOCTYPE html><html lang=\"de\" onload=\"x()\"><head><title>t</title><meta charset=\"utf-8\"><style>p{color:red}</style></head><body bgcolor=\"#fff\" onload=\"x()\" class=\"b\"><p>x</p></body></html>",
+  "name": "html head body"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body bgcolor=\"#111\"><p>a</p><p>b</p></body></html>",
+  "html": "<body bgcolor=\"#111\"><p>a</p><body bgcolor=\"#222\" background=\"https://t/a\"><p>b</p>",
+  "name": "zwei body"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><header><img alt=\"Logo\"></header><p>x</p></body></html>",
+  "html": "<html><header><img src=\"https://t.example/logo.png\" alt=\"Logo\"></header><body><p>x</p></body></html>",
+  "name": "header ohne head"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body></body></html>",
+  "html": "",
+  "name": "leer"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body>Hallo Welt</body></html>",
+  "html": "Hallo Welt",
+  "name": "nur Text"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div aria-label=\"Men\u00fc\" aria-hidden=\"true\" role=\"presentation\" id=\"a\" class=\"b\">x</div></body></html>",
+  "html": "<div data-src=\"https://t/a\" data-x=\"1\" aria-label=\"Men\u00fc\" aria-hidden=\"true\" role=\"presentation\" id=\"a\" class=\"b\">x</div>",
+  "name": "data-Attribute und ARIA"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img alt=\"Men\u00fc \u00df \u00a0\u00c4\u00ff&amp;nbsp\"></body></html>",
+  "html": "<img alt=\"Men&uuml; &szlig; &nbsp;&Auml;&yuml;&nbsp\" src=\"https://t.example/p.gif\">",
+  "name": "Latin-1 Entities in alt"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div title=\"a&quot;b&amp;c&lt;d&gt;e'f\" alt=\"x&quot;y\">x</div></body></html>",
+  "html": "<div title=\"a&quot;b&amp;c&lt;d&gt;e'f\" alt='x\"y'>x</div>",
+  "name": "Attributwert mit Quote und Ampersand"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><style>@imp\ufffdort \"https://t.example/a.css\"; p{color:red}</style></body></html>",
+  "html": "<style>@imp\u0000ort \"https://t.example/a.css\"; p{color:red}</style>",
+  "name": "NUL in @import"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><style>; p{color:red}</style></body></html>",
+  "html": "<style>\u0000@import \"https://t.example/a.css\"; p{color:red}</style>",
+  "name": "NUL vor @import"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><style>; p{color:red}</style></body></html>",
+  "html": "<style>@\u0000import url(https://t.example/a.css); p{color:red}</style>",
+  "name": "NUL nach @"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"background:u\ufffdrl(https://t.example/b.png)\">x</div></body></html>",
+  "html": "<div style=\"background:u\u0000rl(https://t.example/b.png)\">x</div>",
+  "name": "NUL in url"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><img><a>a</a></body></html>",
+  "html": "<img src=\"ht\u0000tps://t.example/p.gif\"><a href=\"java\u0000script:1\">a</a>",
+  "name": "NUL im Schema"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background:url(\\22 data:image/../../h/1)\">x</div>",
+  "name": "css data mit Escape-Quote relativ"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><style>p{}q{color:red}</style></body></html>",
+  "html": "<style>p{background:url(\\22 data:image/../../h/1)}q{color:red}</style>",
+  "name": "css data mit Escape relativ style-Element"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"\">x</div></body></html>",
+  "html": "<div style=\"background:url(\\64 ata:image/png;base64,AA)\">x</div>",
+  "name": "css data mit Escape im Namen"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><div style=\"background:url('data:image/../../h/1')\">x</div></body></html>",
+  "html": "<div style=\"background:url('data:image/../../h/1')\">x</div>",
+  "name": "css data quoted relativ"
+ },
+ {
+  "ausgabe": "<html><head><meta charset=\"utf-8\"><meta http-equiv=\"Content-Security-Policy\" content=\"default-src 'none'; img-src data:; style-src 'unsafe-inline'; font-src data:; base-uri 'none'; form-action 'none'\"><meta http-equiv=\"x-dns-prefetch-control\" content=\"off\"><meta name=\"referrer\" content=\"no-referrer\"><base target=\"_blank\"></head><body><p>x</p></body></html>",
+  "html": "<!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><!--x--><p>x</p>",
+  "name": "Kommentare viele"
+ }
+]

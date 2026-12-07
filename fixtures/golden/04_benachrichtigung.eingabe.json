@@ -1,0 +1,21 @@
+{
+ "absender": "notifications@em.linkedin.example",
+ "anhaenge": [],
+ "datum": 1796504400000,
+ "eingabe": {
+  "display_name": "LinkedIn",
+  "headers": {
+   "content-type": "multipart/alternative; boundary=\"=_04_0\"",
+   "date": "Sat, 05 Dec 2026 21:00:00 +0000",
+   "from": "LinkedIn <notifications@em.linkedin.example>",
+   "mime-version": "1.0",
+   "subject": "Anna commented on your post",
+   "to": "test@example.com"
+  },
+  "html": "<div style=\"display:none;max-height:0;overflow:hidden;mso-hide:all\">See what Anna said</div><table><tr><td><img src=\"https://x.example/li-logo.png\" alt=\"LinkedIn\" width=\"120\"></td></tr><tr><td>Anna commented on your post. Reply to join the conversation.</td></tr><tr><td style=\"background-color:#0a66c2;padding:8px 20px;border-radius:20px\"><a href=\"https://x.example/r\" style=\"color:#fff\">View comment</a></td></tr></table><table><tr><td style=\"font-size:12px\"><a href=\"https://x.example/unsub\">Unsubscribe</a> · Musterstraße 1</td></tr></table><img src=\"https://track.mailer.example/o.gif?id=abc\" width=\"1\" height=\"1\" alt=\"\">\n",
+  "sender": "notifications@em.linkedin.example",
+  "subject": "Anna commented on your post",
+  "text": "Anna commented on your post. Reply to join the conversation.\n\nUnsubscribe: https://x.example/unsub\n"
+ },
+ "inline": []
+}

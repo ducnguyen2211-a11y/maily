@@ -40,7 +40,21 @@ Me first. Gmail read access is a *restricted scope*: serving other people requir
 
 ## Result
 
-All numbers come from `parser/measure.py` on real, hand-labelled emails from my inbox (the mails themselves stay local and are never committed).
+All numbers come from real emails from my inbox; the mails themselves stay local and are never committed.
+
+**Fresh held-out measurement (latest, Dec 2026).** 181 real emails the rules had never seen, labelled blind by three different models (majority vote; no model saw the others' labels or the parser output). Fixed split by `sha1(filename) % 2`; numbers below are from the held-out half only (n = 89), with 95 % Wilson intervals, produced by [`ml/eval.py`](ml/eval.py).
+
+| | Rules alone | + "when in doubt, Everyday" rule |
+|---|---|---|
+| Feed/Everyday right | 65/89 = 73.0 % (63.0–81.2) | **77/89 = 86.5 % (77.9–92.1)** |
+| Everyday mail shown in the Feed (the costly error) | 22/71 = 31.0 % | **8/71 = 11.3 % (5.8–20.7)** |
+| Feed mail moved to Everyday | 2/18 | 4/18 |
+
+- The first measurement (below) was optimistic: rules tuned on a small set dropped to 73 % on fresh mail. Errors sat almost entirely in low/mid confidence (high confidence: 0 errors in 30).
+- The fix is one cheap rule, not a model: *low confidence and no `List-Unsubscribe` header → Everyday*, because a missed login code costs more than an extra card.
+- Caveats: the set was selected without unsubscribe words, so it is transaction-heavy (only 18 Feed emails in the test half); four rule variants were looked at on the test half too, so the 86.5 % is slightly optimistic. It is still **below the 90 % exit criterion** in the [roadmap](ROADMAP.md#exit-criterion-for-the-beta), so the classifier question stays open.
+
+**First measurement** (`parser/measure.py`, hand-labelled):
 
 - **Feed/Everyday split, first measurement:** 28 real emails split into a development and a test half; rules were written on the first half. On the test half the split was right for **13 of 14**, on a second batch of 18 emails **15 of 18**. Caveat: a few code-detection fixes had already been made on test emails by then, so these are indicative, not clean.
 - **Since then both sets fed more rule fixes**, so current figures are optimistic: three-class type accuracy 86 % and 78 %; every prediction marked *high confidence* was correct (15 of 15), the rest would go to a fallback.
@@ -48,7 +62,7 @@ All numbers come from `parser/measure.py` on real, hand-labelled emails from my 
 - **How often signals exist at all** (26 bulk emails across both sets): unsubscribe header 17, tracking pixel 16, consent trace 5, consent sentence in the footer 2. The consent view will mostly show "not found", which is why it was designed for empty states first.
 - **End to end:** 139 emails from four weeks of my own inbox fetched via the Gmail API, parsed and rendered in the prototype.
 
-`fixtures/` holds 8 invented emails that test the mechanics only. 8 of 8 there proves nothing about real mail.
+`fixtures/` holds 19 invented emails that test the mechanics only. 19 of 19 there proves nothing about real mail.
 
 ## Learnings
 
@@ -87,7 +101,9 @@ parser/measure.py       accuracy + signal frequency against a labels CSV
 parser/fetch_eml.py     Gmail API, read-only, local
 parser/build_cards.py   cards -> clickable prototype (data embedded, stays in the ignored mail folder)
 prototyp/template.html  prototype UI without data
-fixtures/               8 invented emails + labels
+fixtures/               19 invented emails + labels, golden files (Python = TypeScript reference), leak-test mails
+ml/eval.py              held-out evaluation: fixed split, Wilson intervals, per-confidence errors, swappable predictor
+mcp/                    local read-only MCP server (parse_email, classify, measure); path sandbox, Everyday mail returned as classification only
 skizzen/                early design sketches (invented brands)
 screenshots/            demo screenshots
 ```
