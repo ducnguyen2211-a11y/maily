@@ -1,6 +1,6 @@
 # maily roadmap
 
-Last updated 2026-12-07. What gets built and why: [PRD](docs/PRD.md). How: [Architecture](docs/ARCHITECTURE.md). How the work runs: [How I work](docs/HOW-I-WORK.md).
+Last updated 2026-12-07. What gets built and why: [PRD](docs/en/PRD.md). How: [Architecture](docs/en/ARCHITECTURE.md). How the work runs: [How I work](docs/en/HOW-I-WORK.md).
 
 ## Now / Next / Later
 
@@ -37,7 +37,7 @@ Every question here is mine because it involves money, my own accounts, taste, l
 
 ## Not in v1, on purpose
 
-Mute a brand · "Following" · brand detail · deadline detection · order status · attachment download · background fetch and push notifications · other providers than Gmail. The [PRD](docs/PRD.md) ranks them and says why.
+Mute a brand · "Following" · brand detail · deadline detection · order status · attachment download · background fetch and push notifications · other providers than Gmail. The [PRD](docs/en/PRD.md) ranks them and says why.
 
 ## Exit criterion for the beta
 
