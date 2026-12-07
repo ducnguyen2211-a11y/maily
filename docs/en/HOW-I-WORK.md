@@ -2,7 +2,7 @@
 
 I'm a product lead, and I run maily the way I'd run a product team, except that most of the team is AI coding agents. I write the product spec, decide what only a person should decide, and hold every piece of work to an acceptance criterion. The agents plan, build, test and review.
 
-This page shows the process. The planning itself (tickets, board) lives in a private repo, because tickets sit close to my real inbox data. The documents it runs on are public: [PRD](PRD.md), [Architecture](ARCHITECTURE.md), [Roadmap](../ROADMAP.md).
+This page shows the process. The planning itself (tickets, board) lives in a private repo, because tickets sit close to my real inbox data. The documents it runs on are public: [PRD](PRD.md), [Architecture](ARCHITECTURE.md), [Roadmap](../../ROADMAP.md).
 
 ## The flow
 

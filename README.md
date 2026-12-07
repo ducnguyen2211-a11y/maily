@@ -4,7 +4,7 @@
 
 **Newsletters as a feed, not an inbox.** A rule-based parser that turns marketing and newsletter emails from Gmail into brand cards, keeps codes and receipts apart, and shows what each sender can track. Personal side project, runs locally on my own inbox only. **[Live demo →](https://ducnguyen2211-a11y.github.io/maily/demo/)**
 
-**Product docs:** [PRD](docs/PRD.md) · [Architecture](docs/ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [How I work: a product team of AI agents](docs/HOW-I-WORK.md)
+**Product docs:** [PRD](docs/en/PRD.md) · [Architecture](docs/en/ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [How I work: a product team of AI agents](docs/en/HOW-I-WORK.md)
 
 <p>
   <img src="screenshots/feed.jpg" width="230" alt="Feed: one card per brand, brand colour as accent">
@@ -92,4 +92,4 @@ screenshots/            demo screenshots
 
 ## Not built (on purpose)
 
-No server, no multi-user mode, no brand integration, no AI call per email. Next step is a React Native app on top of the cards: specified in the [PRD](docs/PRD.md), planned in the [roadmap](ROADMAP.md), built by AI agents ticket by ticket ([how](docs/HOW-I-WORK.md)).
+No server, no multi-user mode, no brand integration, no AI call per email. Next step is a React Native app on top of the cards: specified in the [PRD](docs/en/PRD.md), planned in the [roadmap](ROADMAP.md), built by AI agents ticket by ticket ([how](docs/en/HOW-I-WORK.md)).
