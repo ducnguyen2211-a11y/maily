@@ -1,0 +1,89 @@
+# maily
+
+**Newsletters as a feed, not an inbox.** A rule-based parser that turns marketing and newsletter emails from Gmail into brand cards, keeps codes and receipts apart, and shows what each sender can track. Personal side project, runs locally on my own inbox only.
+
+<p>
+  <img src="skizzen/7-feed.png" width="230" alt="Feed: one card per brand in its own accent colour">
+  <img src="skizzen/10-alltag.png" width="230" alt="Everyday tab: codes, orders, receipts">
+  <img src="skizzen/9-marke-im-detail.png" width="230" alt="Brand detail: volume, consent trace, tracking">
+</p>
+
+<sub>Sketches with invented brands. UI copy is German.</sub>
+
+## Problem
+
+Newsletters I actually signed up for drown between login codes, receipts and promotions. The inbox treats them all the same: one list, an unread counter, no end. Meanwhile I can't easily answer basic questions: who am I subscribed to, since when, how much do they send, and can they see whether I open it?
+
+## Users
+
+Me first. Gmail read access is a *restricted scope*: serving other people requires Google's security assessment. So the deliberate first user is a single account, processed on the device, read-only.
+
+## Key decisions
+
+| Decision | Trade-off |
+|---|---|
+| **Two views instead of an inbox:** *Feed* (newsletters, promotions) and *Everyday* (codes, orders, receipts). No unread count; the feed ends ("That's it for today"). | Loses the familiar "everything in one place". Wins calm and a clear split between reading and doing. |
+| **One question decides the type:** *does the content concern only you?* Yes → transactional (Everyday). Same for everyone → information or promotion (Feed). | Merged a separate "notification" class after it proved too close to "information" to label consistently. Simpler, but legal notices (terms, privacy, price changes) now sit in the feed. |
+| **When unsure, put it in Everyday.** | A missed login code is worse than one extra card in the wrong tab. |
+| **Rules before ML, no LLM call per email.** | Rules are cheap, explainable and run offline. Accuracy has a ceiling; a small classifier is planned only once the app collects correction labels ("belongs in Feed / Everyday" button already in the prototype). |
+| **"Following" is derived from Gmail, not a sign-up system:** senders with an unsubscribe header, mails per week, read share, first seen. | No brand cooperation needed. Numbers only cover the fetched window, so "since" is shown only when the first mail clearly falls inside it. |
+| **Consent shown as a trace, never as proof:** double opt-in mail with date, the footer sentence quoted verbatim, otherwise "not found". | Honest, but often empty (see results), so empty states are mandatory. |
+| **Tracking transparency without tracking:** count pixels and tracked links per brand, wording "*can* see whether you open". Pixels and tracking links are never loaded. | Some hero images can't be shown when they're served from a tracking host. |
+| **One-click unsubscribe** via `List-Unsubscribe-Post` (RFC 8058), else open the link. | |
+
+## Result
+
+All numbers come from `parser/measure.py` on real, hand-labelled emails from my inbox (the mails themselves stay local and are never committed).
+
+- **Feed/Everyday split, first measurement:** 28 real emails split into a development and a test half; rules were written on the first half. On the test half the split was right for **13 of 14**, on a second batch of 18 emails **15 of 18**. Caveat: a few code-detection fixes had already been made on test emails by then, so these are indicative, not clean.
+- **Since then both sets fed more rule fixes**, so current figures are optimistic: three-class type accuracy 86 % and 78 %; every prediction marked *high confidence* was correct (15 of 15), the rest would go to a fallback.
+- **Code detection:** 1 false positive in 46 real emails (a customer number read as a code). **Hero image:** 9 of 10 found, no false hits.
+- **How often signals exist at all** (26 bulk emails across both sets): unsubscribe header 17, tracking pixel 16, consent trace 5, consent sentence in the footer 2. The consent view will mostly show "not found", which is why it was designed for empty states first.
+- **End to end:** 139 emails from four weeks of my own inbox fetched via the Gmail API, parsed and rendered in the prototype.
+
+`fixtures/` holds 8 invented emails that test the mechanics only. 8 of 8 there proves nothing about real mail.
+
+## Learnings
+
+- **A metric you tuned on is no longer a test.** Every fix after the first run used up part of the test data; the README says so instead of reporting the best-looking number.
+- **Measure how often a signal occurs before designing a screen around it.** The consent screen in the sketch looked great with full data; real mail rarely has it.
+- **One crisp question beats a long category list.** "Does this concern only you?" settled most labelling arguments.
+- **Banners lie about intent.** A news briefing with a "50 % off subscription" banner is still news; offers now count fully only in subject or preview text.
+
+## Try it
+
+**Demo (invented emails, no real data):** open [`demo/index.html`](demo/index.html) in a browser. Mark a card with "Gehört in Alltag / Feed" to see the correction flow.
+
+**On your own mail** (Python 3.11+, a Google Cloud OAuth desktop client in `credentials.json`, scope `gmail.readonly`):
+
+```
+pip install -r requirements.txt
+python -I parser/fetch_eml.py mails_api "newer_than:28d -in:sent"
+python -X utf8 -I parser/build_cards.py mails_api
+```
+
+Opens nothing as read (`format=raw`). Output (`mails_api/`) is git-ignored.
+
+**Measure against your own labels:**
+
+```
+python -I parser/measure.py FOLDER labels.csv        # columns: datei,typ,hero,preheader,code[,pixel,einwilligung,fusszeile,oneclick]
+python -X utf8 -I parser/test_build_cards.py
+```
+
+## Structure
+
+```
+parser/cardparser.py    email (HTML + text) -> card: brand, title, teaser, hero, CTA, accent colour, offer, expiry, code, type, confidence
+parser/signals.py       unsubscribe headers, tracking, footer consent sentence, opt-in mail, SPF/DKIM/DMARC
+parser/measure.py       accuracy + signal frequency against a labels CSV
+parser/fetch_eml.py     Gmail API, read-only, local
+parser/build_cards.py   cards -> clickable prototype (data embedded, stays in the ignored mail folder)
+prototyp/template.html  prototype UI without data
+fixtures/               8 invented emails + labels
+skizzen/                design sketches (invented brands)
+```
+
+## Not built (on purpose)
+
+No server, no multi-user mode, no brand integration, no AI call per email. Next step is a React Native app on top of the cards.

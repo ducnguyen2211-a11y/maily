@@ -1,0 +1,14 @@
+mails/
+*.eml
+!fixtures/eml/*.eml
+parser/results.json
+__pycache__/
+.env
+credentials*.json
+token*.json
+mails2/
+mails_api/
+
+# nur lokal: interne Übergabe, verworfene Referenz-Skizzen
+CLAUDE.md
+skizzen/ref-*.png

@@ -1,0 +1,32 @@
+From: Beispiel-Shop <hello@shop.example>
+To: test@example.com
+Subject: Winter-Sale: 20 % auf alles
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============4895531491244062977=="
+
+--===============4895531491244062977==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+
+Nutze den Code WINTER20 für 20 % Rabatt auf alles. Gültig bis 7. Dezember.
+
+Abmelden: https://x.example/unsub
+
+--===============4895531491244062977==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<div style=3D"display:none;max-height:0;overflow:hidden;mso-hide:all">Nur noc=
+h zwei Tage, sichere dir deinen Rabatt</div><img src=3D"https://x.example/ban=
+ner.jpg" alt=3D"Winter Sale" width=3D"600" height=3D"300"><p>Nutze den Code W=
+INTER20 f=C3=BCr 20 % Rabatt auf alles. G=C3=BCltig bis 7. Dezember.</p><tabl=
+e><tr><td style=3D"background-color:#fb923c;padding:12px 30px;border-radius:8=
+px"><a href=3D"https://x.example/s" style=3D"color:#fff">Zum Shop</a></td></t=
+r></table><table><tr><td style=3D"font-size:12px"><a href=3D"https://x.exampl=
+e/unsub">Unsubscribe</a> =C2=B7 Musterstra=C3=9Fe 1</td></tr></table><img src=
+=3D"https://track.mailer.example/o.gif?id=3Dabc" width=3D"1" height=3D"1" alt=
+=3D"">
+
+--===============4895531491244062977==--

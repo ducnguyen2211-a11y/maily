@@ -1,0 +1,9 @@
+datei,typ,hero,preheader,code,pixel,einwilligung,fusszeile,oneclick
+01_werbung_ohne_hero.eml,WERBUNG,nein,ja,nein,ja,keine,ja,ja
+02_info_mit_hero.eml,INFORMATION,ja,ja,nein,ja,keine,nein,nein
+03_transaktion_code.eml,TRANSAKTION,nein,nein,ja,nein,keine,nein,nein
+04_benachrichtigung.eml,INFORMATION,nein,ja,nein,ja,keine,nein,nein
+05_werbung_rabattcode.eml,WERBUNG,ja,ja,nein,ja,keine,nein,nein
+06_transaktion_bestellung.eml,TRANSAKTION,nein,nein,nein,ja,keine,nein,nein
+07_doi_bestaetigung.eml,TRANSAKTION,nein,nein,nein,nein,doi,nein,nein
+08_willkommen_fusszeile.eml,INFORMATION,ja,ja,nein,ja,welcome,ja,nein

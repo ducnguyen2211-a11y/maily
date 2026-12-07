@@ -1,0 +1,46 @@
+From: Demo Monitor <info@mail.demo-monitor.example>
+To: test@example.com
+Subject: Cyber Monday is here. Your offer ends tomorrow.
+List-Unsubscribe:
+ <https://x.example/unsub?u=1>, <mailto:unsub@demo-monitor.example>
+List-Unsubscribe-Post: List-Unsubscribe=One-Click
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=pass
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============5266307058346454013=="
+
+--===============5266307058346454013==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Hi,
+
+Your 30% off runs until Tuesday, December 1, 11:59 PM CET. Move your most imp=
+ortant monitors to 60 second checks.
+
+You are receiving this email because you signed up at demo-monitor.example on=
+ 3 Nov 2025.
+
+Unsubscribe: https://x.example/unsub
+
+--===============5266307058346454013==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<div style=3D"display:none;max-height:0;overflow:hidden;mso-hide:all">Get set=
+ up with 30% off before Tuesday night.</div><table><tr><td><img alt=3D"DemoMo=
+nitor" src=3D"https://x.example/logo.png" width=3D"130"></td></tr><tr><td sty=
+le=3D"font-size:46px;color:#fff;background:#111821">Three checks before <span=
+ style=3D"color:#3bd671">Black Friday.</span></td></tr><tr><td style=3D"paddi=
+ng:10px 24px;background-color:#3bd671;border-radius:32px"><a href=3D"https://=
+x.example/c" style=3D"color:#131b25;display:inline-block">Claim 30% off befor=
+e December 1</a></td></tr><tr><td>Your 30% off runs until Tuesday, December 1=
+, 11:59 PM CET. Move your most important monitors to 60 second checks.</td></=
+tr><tr><td style=3D"font-size:11px">You are receiving this email because you =
+signed up at demo-monitor.example on 3 Nov 2025.</td></tr></table><table><tr>=
+<td style=3D"font-size:12px"><a href=3D"https://x.example/unsub">Unsubscribe<=
+/a> =C2=B7 Musterstra=C3=9Fe 1</td></tr></table><img src=3D"https://track.mai=
+ler.example/o.gif?id=3Dabc" width=3D"1" height=3D"1" alt=3D"">
+
+--===============5266307058346454013==--

@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Mail-Feed · Prototyp</title>
+<style>
+:root{--bg:#f0ece6;--ink:#17161a;--mute:#6b6760;--line:#ddd7ce;--alltag:#f3f3f5;--serif:"Fraunces",Georgia,"Times New Roman",serif;--sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,Roboto,sans-serif}
+*{box-sizing:border-box}
+html,body{margin:0;background:#cfc9c0;font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased}
+.phone{max-width:400px;min-height:100vh;margin:0 auto;background:var(--bg);position:relative;padding-bottom:84px}
+.phone.alltag{background:var(--alltag)}.phone.folge,.phone.marke{background:#fff}
+header.top{padding:28px 20px 10px}
+h1{font-family:var(--serif);font-weight:700;font-size:34px;margin:0;letter-spacing:-.01em}
+.sub{color:var(--mute);font-size:14px;margin-top:4px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.day{margin:22px 20px 8px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+/* Feed-Karte */
+.card{margin:12px;border-radius:26px;padding:16px 16px 6px;background:var(--c);color:var(--t);position:relative;overflow:hidden}
+.card .hd{display:flex;align-items:center;gap:10px;cursor:pointer}
+.av{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;flex:none;background:var(--avbg);color:var(--avfg)}
+.who{flex:1;min-width:0}.who b{display:block;font-size:15px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.who span{font-size:12px;opacity:.72}
+.chip{font-size:10.5px;font-weight:800;letter-spacing:.07em;padding:4px 7px;border-radius:6px;background:var(--t);color:var(--c)}
+.hero{display:block;width:100%;max-height:300px;object-fit:cover;border-radius:16px;margin-top:14px;background:rgba(127,127,127,.15)}
+.hero.contain{object-fit:contain;background:#fff}
+.fallback{margin-top:14px;border-radius:16px;min-height:120px;display:flex;align-items:flex-end;padding:16px;background:linear-gradient(135deg,rgba(255,255,255,.14),rgba(0,0,0,.12))}
+.fallback .ini{font-family:var(--serif);font-size:64px;line-height:.9;font-weight:700;opacity:.9}
+.big{font-family:var(--serif);font-size:64px;font-weight:800;line-height:1;margin:16px 0 4px;letter-spacing:-.02em}
+.card h2{font-family:var(--serif);font-size:23px;line-height:1.2;margin:14px 0 6px;font-weight:700}
+.card.textonly h2{font-size:28px;margin-top:22px}
+.card.textonly .teaser{-webkit-line-clamp:4;font-size:15.5px}
+.teaser{font-size:14.5px;line-height:1.45;opacity:.85;margin:0 0 10px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:6px 11px;border-radius:99px;background:rgba(255,255,255,.22);margin:2px 0 10px}
+.on-light .pill{background:rgba(0,0,0,.08)}
+.btn{display:block;width:100%;text-align:center;padding:14px;border-radius:14px;font-weight:700;font-size:15px;background:var(--t);color:var(--c);text-decoration:none;border:0;cursor:pointer;margin:6px 0 4px}
+.codebox{display:flex;align-items:center;background:var(--t);border-radius:14px;padding:5px 5px 5px 16px;margin:8px 0}
+.codebox code{flex:1;font:700 19px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;color:var(--c)}
+.codebox button{background:var(--c);color:var(--t);border:0;border-radius:10px;padding:11px 16px;font-weight:700;cursor:pointer}
+.foot{display:flex;gap:22px;padding:12px 12px 10px;font-size:13px;opacity:.75}
+.foot button{all:unset;cursor:pointer}.foot button:last-child{margin-left:auto}.foot button:hover{text-decoration:underline}
+.end{text-align:center;padding:30px 20px 40px}.end b{font-family:var(--serif);font-size:21px;display:block}.end span{font-size:13px;color:var(--mute)}
+/* Alltag */
+.stack{margin:16px 12px}
+.acard{border-radius:24px;padding:18px 18px 16px;margin-top:-18px;position:relative;box-shadow:0 -1px 0 rgba(0,0,0,.04)}
+.acard:first-child{margin-top:0}
+.acard.code{background:#17161a;color:#fff}
+.acard.code .val{font:600 44px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.14em;margin:6px 0 14px}
+.acard.code.old{background:#3a3940;color:#c9c8cc}
+.acard .meta{font-size:13px;opacity:.75;display:flex;justify-content:space-between;gap:8px}
+.acard .row{display:flex;align-items:center;gap:14px}
+.acard .row .w{font-size:13px;opacity:.8}
+.acard .copy{background:#fff;color:#17161a;border:0;border-radius:14px;padding:13px 24px;font-weight:700;font-size:15px;cursor:pointer}
+.acard.doc{background:var(--c);color:var(--t)}
+.acard.doc b{font-size:16px}
+.acard.doc .open{margin-left:auto;border:1.5px solid currentColor;border-radius:12px;padding:9px 14px;font-weight:700;background:transparent;color:inherit;cursor:pointer}
+.drow{display:flex;align-items:center;gap:12px;margin:0 12px;padding:12px 10px;background:#fff;border-radius:14px;margin-bottom:8px}
+.drow>i{width:10px;height:10px;border-radius:50%;flex:none}
+.drow .dt{flex:1;min-width:0}.drow .dt b{display:block;font-size:14.5px;line-height:1.3}.drow .dt span{font-size:12.5px;color:var(--mute)}
+.drow .open{border:1.5px solid #17161a;border-radius:10px;padding:7px 11px;font-weight:700;font-size:13px;background:transparent;color:#17161a;cursor:pointer;text-decoration:none;white-space:nowrap}
+.sect{margin:26px 20px 6px;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--mute);border-bottom:1px solid #dcdce0;padding-bottom:8px}
+.line{margin:0 20px;padding:13px 0;border-bottom:1px solid #e2e2e6;font-size:14.5px;cursor:pointer}.line span{color:var(--mute)}
+.more{all:unset;cursor:pointer;margin:10px 20px;color:var(--mute);font-size:13px;text-decoration:underline}
+/* Folge ich */
+.bignum{font-family:var(--serif);font-size:52px;font-weight:800;line-height:1}
+.bignum small{font-family:var(--sans);font-size:19px;font-weight:700;margin-left:6px}
+.warn{margin:14px 16px;background:#fbe7cc;border-radius:16px;padding:14px 16px;display:flex;align-items:center;gap:12px}
+.warn>div{flex:1}.seebtn{background:#5a3000;color:#fff;border:0;border-radius:12px;padding:11px 15px;font-weight:700;cursor:pointer}
+.warn b{display:block;font-size:14px;color:#5a3000}.warn span{font-size:13px;color:#5a3000}
+.tabs2{display:flex;gap:8px;margin:12px 16px;overflow:auto}
+.tabs2 button{border:1.5px solid #ddd;border-radius:99px;padding:10px 16px;background:#fff;font-weight:600;font-size:14px;cursor:pointer;white-space:nowrap}
+.tabs2 button.on{background:#17161a;color:#fff;border-color:#17161a}
+.brow{display:flex;align-items:center;gap:14px;margin:0 16px;padding:12px 4px;border-top:1px solid #eee;cursor:pointer}
+.brow .av{width:44px;height:44px}
+.brow b{display:block;font-size:16px}.brow span{font-size:13px;color:var(--mute)}
+.brow .chev{margin-left:auto;color:#999;font-size:20px}
+.low{color:#8a4b00!important;font-weight:700}
+/* Marke */
+.mhead{height:120px;background:var(--c);position:relative}
+.mhead .back{position:absolute;left:12px;top:12px;background:rgba(255,255,255,.25);color:var(--t);border:0;border-radius:12px;padding:9px 13px;font-weight:700;cursor:pointer}
+.mav{width:78px;height:78px;border-radius:50%;border:4px solid #fff;position:absolute;left:20px;bottom:-39px;font-size:22px}
+.mbody{padding:48px 20px 20px}
+.mbody h1{font-size:30px}
+.stats{display:flex;gap:24px;margin:16px 0 18px}.stats div b{font-size:22px;display:block}.stats div span{font-size:12px;color:var(--mute)}
+.box{background:#f2f2f4;border-radius:16px;padding:14px 16px;margin:8px 0 18px;font-size:14px;line-height:1.45}
+.tr{display:flex;gap:10px;margin:6px 0 12px}.tr i{width:9px;height:9px;border-radius:50%;margin-top:6px;flex:none;background:#1f8f4e}.tr i.no{background:#bbb}
+.tr b{display:block}.tr span{font-size:13px;color:#555}
+.tag{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:4px 7px;border-radius:6px;margin-right:6px}
+.t-WERBUNG{background:#fbe7cc;color:#8a4b00}.t-INFORMATION{background:#e1eefb;color:#1d4f86}.t-TRANSAKTION{background:#e5f3e8;color:#1f6b3a}
+.mail{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #eee;font-size:14px}.mail span{display:block;font-size:12px;color:var(--mute)}
+.acts{display:flex;gap:10px;margin-top:18px}.acts button{flex:1;padding:14px;border-radius:14px;font-weight:700;font-size:15px;cursor:pointer;border:1.5px solid #17161a;background:#fff}.acts button.pri{background:#17161a;color:#fff}
+.note{font-size:12px;color:#777;margin-top:8px}
+/* Navigation */
+nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:400px;display:flex;background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border-top:1px solid #e4e0da;padding:8px 8px 14px;z-index:5}
+nav button{flex:1;border:0;background:none;padding:8px 0;font-size:13px;font-weight:600;color:#888;cursor:pointer}
+nav button.on{color:var(--ink)}
+nav button i{display:block;font-style:normal;font-size:19px;margin-bottom:2px}
+/* Prüfmodus */
+.dbg{display:none;font:11px/1.4 ui-monospace,Menlo,monospace;background:rgba(0,0,0,.55);color:#fff;border-radius:8px;padding:6px 8px;margin:8px 0 4px;word-break:break-all}
+body.debug .dbg{display:block}
+.dbgtoggle{position:fixed;top:10px;right:10px;z-index:9;font:12px var(--sans);background:#17161a;color:#fff;border:0;border-radius:99px;padding:8px 12px;cursor:pointer;opacity:.8}
+.toast{position:fixed;left:50%;bottom:96px;transform:translateX(-50%);background:#17161a;color:#fff;padding:11px 16px;border-radius:12px;font-size:14px;max-width:360px;z-index:10;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+.mv{all:unset;cursor:pointer;display:block;margin-top:4px;font-size:12px;color:var(--mute);text-decoration:underline}
+</style>
+</head>
+<body>
+<button class="dbgtoggle" onclick="document.body.classList.toggle('debug')">Prüfmodus</button>
+<div class="phone" id="app"></div>
+<nav id="nav"></nav>
+<div class="toast" id="toast"></div>
+<script>const CARDS=[{"brand": "Demo Monitor", "title": "Cyber Monday is here. Your offer ends tomorrow.", "teaser": "Get set up with 30% off before Tuesday night.", "preheader": true, "hero": null, "cta": {"text": "Claim 30% off before December 1", "color": "#3bd671", "href": "https://x.example/c"}, "accent": "#3bd671", "offer": "30% off", "expiry": "until Tuesday, December 1", "code": false, "code_value": null, "code_ttl_min": null, "unsub": true, "type": "WERBUNG", "conf": "high", "signals": {"unsub_header": {"present": true, "one_click": true, "http": "https://x.example/unsub?u=1", "mailto": "mailto:unsub@demo-monitor.example"}, "tracking": {"pixels": 1, "links": 2, "tracked_links": 0, "pixel_present": true}, "footer_sentence": "You are receiving this email because you signed up at demo-monitor.example on 3 Nov 2025.", "consent_trace": null, "auth": {"spf": "pass", "dkim": "pass", "dmarc": "pass", "all_pass": true}}, "file": "01_werbung_ohne_hero.eml", "part": "eml", "sender": "info@mail.demo-monitor.example", "date": null, "hero_blocked": false, "unread": null}, {"brand": "Beat Hall", "title": "Neues Set aus Tokio ist online", "teaser": "Jetzt ansehen", "preheader": true, "hero": {"src": "https://x.example/hero.gif", "conf": "mid", "width": "fluid"}, "cta": {"text": "WATCH", "color": "#ff00ff", "href": "https://x.example/w"}, "accent": "#ff00ff", "offer": null, "expiry": null, "code": false, "code_value": null, "code_ttl_min": null, "unsub": true, "type": "INFORMATION", "conf": "mid", "signals": {"unsub_header": {"present": false, "one_click": false, "http": null, "mailto": null}, "tracking": {"pixels": 1, "links": 3, "tracked_links": 0, "pixel_present": true}, "footer_sentence": null, "consent_trace": null, "auth": {"spf": null, "dkim": null, "dmarc": null, "all_pass": false}}, "file": "02_info_mit_hero.eml", "part": "eml", "sender": "no-reply@mailing.beathall.example", "date": null, "hero_blocked": false, "unread": null}, {"brand": "Beispiel Login", "title": "Dein Bestätigungscode", "teaser": "Dein Bestätigungscode lautet 482913. Er ist 10 Minuten gültig.", "preheader": false, "hero": null, "cta": null, "accent": null, "offer": null, "expiry": null, "code": true, "code_value": "482913", "code_ttl_min": null, "unsub": false, "type": "TRANSAKTION", "conf": "high", "signals": {"unsub_header": {"present": false, "one_click": false, "http": null, "mailto": null}, "tracking": {"pixels": 0, "links": 0, "tracked_links": 0, "pixel_present": false}, "footer_sentence": null, "consent_trace": null, "auth": {"spf": null, "dkim": null, "dmarc": null, "all_pass": false}}, "file": "03_transaktion_code.eml", "part": "eml", "sender": "noreply@auth.beispiel.example", "date": null, "hero_blocked": false, "unread": null}, {"brand": "LinkedIn", "title": "Anna commented on your post", "teaser": "See what Anna said", "preheader": true, "hero": null, "cta": {"text": "View comment", "color": "#0a66c2", "href": "https://x.example/r"}, "accent": "#0a66c2", "offer": null, "expiry": null, "code": false, "code_value": null, "code_ttl_min": null, "unsub": true, "type": "INFORMATION", "conf": "high", "signals": {"unsub_header": {"present": false, "one_click": false, "http": null, "mailto": null}, "tracking": {"pixels": 1, "links": 2, "tracked_links": 0, "pixel_present": true}, "footer_sentence": null, "consent_trace": null, "auth": {"spf": null, "dkim": null, "dmarc": null, "all_pass": false}}, "file": "04_benachrichtigung.eml", "part": "eml", "sender": "notifications@em.linkedin.example", "date": null, "hero_blocked": false, "unread": null}, {"brand": "Beispiel-Shop", "title": "Winter-Sale: 20 % auf alles", "teaser": "Nur noch zwei Tage, sichere dir deinen Rabatt", "preheader": true, "hero": {"src": "https://x.example/banner.jpg", "conf": "high", "width": 600}, "cta": {"text": "Zum Shop", "color": "#fb923c", "href": "https://x.example/s"}, "accent": "#fb923c", "offer": "20 %", "expiry": "Gültig bis 7. Dezember", "code": false, "code_value": null, "code_ttl_min": null, "unsub": true, "type": "WERBUNG", "conf": "high", "signals": {"unsub_header": {"present": false, "one_click": false, "http": null, "mailto": null}, "tracking": {"pixels": 1, "links": 2, "tracked_links": 0, "pixel_present": true}, "footer_sentence": null, "consent_trace": null, "auth": {"spf": null, "dkim": null, "dmarc": null, "all_pass": false}}, "file": "05_werbung_rabattcode.eml", "part": "eml", "sender": "hello@shop.example", "date": null, "hero_blocked": false, "unread": null}, {"brand": "Beispiel-Shop", "title": "Deine Bestellung ist unterwegs", "teaser": "Deine Bestellung 48213 wurde versendet. Voraussichtliche Lieferung: Mittwoch.", "preheader": false, "hero": null, "cta": null, "accent": null, "offer": null, "expiry": null, "code": false, "code_value": null, "code_ttl_min": null, "unsub": true, "type": "TRANSAKTION", "conf": "mid", "signals": {"unsub_header": {"present": false, "one_click": false, "http": null, "mailto": null}, "tracking": {"pixels": 1, "links": 1, "tracked_links": 0, "pixel_present": true}, "footer_sentence": null, "consent_trace": null, "auth": {"spf": null, "dkim": null, "dmarc": null, "all_pass": false}}, "file": "06_transaktion_bestellung.eml", "part": "eml", "sender": "orders@shop.example", "date": null, "hero_blocked": false, "unread": null}, {"brand": "Maison Lumen", "title": "Bitte bestätige deine Anmeldung", "teaser": null, "preheader": false, "hero": null, "cta": {"text": "Anmeldung bestätigen", "color": "#8a2d3b", "href": "https://maisonlumen.example/confirm?t=1"}, "accent": "#8a2d3b", "offer": null, "expiry": null, "code": false, "code_value": null, "code_ttl_min": null, "unsub": false, "type": "TRANSAKTION", "conf": "high", "signals": {"unsub_header": {"present": false, "one_click": false, "http": null, "mailto": null}, "tracking": {"pixels": 0, "links": 1, "tracked_links": 0, "pixel_present": false}, "footer_sentence": null, "consent_trace": "doi", "auth": {"spf": null, "dkim": null, "dmarc": null, "all_pass": false}}, "file": "07_doi_bestaetigung.eml", "part": "eml", "sender": "hello@maisonlumen.example", "date": null, "hero_blocked": false, "unread": null}, {"brand": "Maison Lumen", "title": "Willkommen bei Maison Lumen", "teaser": "Schön, dass du dabei bist", "preheader": true, "hero": {"src": "https://maisonlumen.example/hero.jpg", "conf": "high", "width": 600}, "cta": {"text": "Zur Kollektion", "color": "#8a2d3b", "href": "https://click.maisonlumen.example/r?u=1&utm_source=nl"}, "accent": "#8a2d3b", "offer": null, "expiry": null, "code": false, "code_value": null, "code_ttl_min": null, "unsub": true, "type": "INFORMATION", "conf": "mid", "signals": {"unsub_header": {"present": true, "one_click": false, "http": "https://maisonlumen.example/unsub?u=1", "mailto": null}, "tracking": {"pixels": 1, "links": 2, "tracked_links": 1, "pixel_present": true}, "footer_sentence": "Du erhältst diese E-Mail, weil du dich am 3.11.2025 auf maisonlumen.example für unseren Newsletter angemeldet hast.", "consent_trace": "welcome", "auth": {"spf": "pass", "dkim": "pass", "dmarc": "fail", "all_pass": false}}, "file": "08_willkommen_fusszeile.eml", "part": "eml", "sender": "hello@maisonlumen.example", "date": null, "hero_blocked": false, "unread": null}];const BRANDSTATS={};</script>
+<script>
+const STATS = BRANDSTATS;
+const NOW = new Date();
+// Erfundene Demo-Mails haben kein Datum: im Abstand von 3 Stunden als frisch zeigen (echte Mails haben immer eins)
+CARDS.forEach((c,i)=>{ if(!c.date) c.date=new Date(NOW-(i+1)*3*36e5).toISOString(); });
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const LABEL = {WERBUNG:"WERBUNG", INFORMATION:"INFO", TRANSAKTION:"ALLTAG"};
+const isFeed = c => c.type === "WERBUNG" || c.type === "INFORMATION";
+// ---- Korrekturen des Nutzers: bleiben auf dem Gerät (localStorage), jede ist ein Label ----
+const FIX = JSON.parse(localStorage.getItem("fix") || "{}");
+for (const c of CARDS) { c.type_parser = c.type; if (FIX[c.file]) c.type = FIX[c.file]; }
+function move(i){
+  const c=CARDS[i], to = c.type==="TRANSAKTION" ? "INFORMATION" : "TRANSAKTION";
+  if (to===c.type_parser) delete FIX[c.file]; else FIX[c.file]=to;
+  c.type=to; localStorage.setItem("fix", JSON.stringify(FIX)); show(VIEW);
+  toast(to==="TRANSAKTION" ? `${c.brand}: in den Alltag verschoben` : `${c.brand}: in den Feed verschoben`);
+}
+
+// ---- Farben: Akzent aus der Mail, sonst neutrale Fläche ----
+function rgb(hex){ let h=(hex||"").replace("#",""); if(h.length===3) h=[...h].map(x=>x+x).join(""); const n=parseInt(h,16); return isNaN(n)?null:[n>>16&255,n>>8&255,n&255]; }
+function lum([r,g,b]){ const f=v=>{v/=255;return v<=.03928?v/12.92:((v+.055)/1.055)**2.4}; return .2126*f(r)+.7152*f(g)+.0722*f(b); }
+function mix([r,g,b],t,[R,G,B]){ return `rgb(${Math.round(r+(R-r)*t)},${Math.round(g+(G-g)*t)},${Math.round(b+(B-b)*t)})`; }
+const NEUTRAL = ["#2f3a45","#4a3f35","#3d4636","#463a4a","#2e4242"];
+function hash(s){ let h=0; for(const ch of s||"") h=(h*31+ch.charCodeAt(0))|0; return Math.abs(h); }
+function palette(c){
+  let base = rgb(c.accent);
+  const fromMail = !!base;
+  if(!base) base = rgb(NEUTRAL[hash(c.brand)%NEUTRAL.length]);
+  // sehr helle Akzente (Neon-Grün, Gelb): als helle Fläche mit dunkler Schrift
+  const L = lum(base);
+  if (L > .35) return {c: mix(base,.82,[255,255,255]), t: mix(base,.75,[0,0,0]), light:true, fromMail};
+  return {c: `rgb(${base})`, t: "#fff", light:false, fromMail};
+}
+function initials(n){ const w=(n||"?").replace(/[^\p{L}\p{N} ]/gu," ").trim().split(/\s+/); return ((w[0]||"?")[0]+(w[1]?w[1][0]:(w[0][1]||""))).toUpperCase(); }
+function ago(iso){ if(!iso) return ""; const d=new Date(iso), m=(NOW-d)/6e4;
+  if(m<60) return `vor ${Math.max(1,Math.round(m))} Min.`; if(m<1440) return `vor ${Math.round(m/60)} Std.`;
+  if(m<2880) return "gestern"; return d.toLocaleDateString("de-DE",{day:"numeric",month:"short"}); }
+function dayLabel(iso){ const d=new Date(iso), t=new Date(NOW); t.setHours(0,0,0,0); const diff=Math.floor((t-new Date(d).setHours(0,0,0,0))/864e5);
+  if(diff<=0) return "Heute"; if(diff===1) return "Gestern"; if(diff<7) return d.toLocaleDateString("de-DE",{weekday:"long"});
+  return d.toLocaleDateString("de-DE",{day:"numeric",month:"long"}); }
+function toast(msg){ const t=$("#toast"); t.textContent=msg; t.classList.add("on"); clearTimeout(t._h); t._h=setTimeout(()=>t.classList.remove("on"),2600); }
+function copy(v){ navigator.clipboard?.writeText(v); toast(`„${v}“ kopiert`); }
+const dbg = c => `<div class="dbg">${esc(c.file)}<br>${c.type}${c.type!==c.type_parser?" (korrigiert, Parser: "+c.type_parser+")":""} · Konfidenz ${c.conf} · ${c.part||"?"}${c.accent?" · Akzent "+c.accent:" · keine Akzentfarbe"}</div>`;
+
+// ---- Abmelden: im Prototyp NIE wirklich senden ----
+function unsub(i){
+  const c=CARDS[i], u=c.signals.unsub_header;
+  if(u.one_click) toast(`Ein-Klick-Abmelden bei ${c.brand} (RFC 8058). Im Prototyp nicht gesendet.`);
+  else if(u.http||u.mailto) toast(`${c.brand}: kein Ein-Klick. Würde Abmelde-Link öffnen.`);
+  else if(c.unsub) toast(`${c.brand}: kein Abmelde-Header. Nur Link im Mailtext, App müsste die Mail öffnen.`);
+  else toast(`${c.brand}: keine Abmeldemöglichkeit gefunden.`);
+}
+
+// ---- Feed ----
+function feedCard(c){
+  const i=CARDS.indexOf(c), p=palette(c), heroOk=c.hero && !c.hero_blocked;
+  let media="";
+  const discount = c.type==="WERBUNG" && c.offer && /rabatt|off|discount|sparen|reduction|€/i.test(c.offer);
+  if(heroOk) media=`<img class="hero" loading="lazy" referrerpolicy="no-referrer" src="${esc(c.hero.src)}" alt="" onerror="this.remove()">`;
+  if(discount && !heroOk) media=`<div class="big">${esc(c.offer.replace(/\s*(rabatt|off|discount)/i,"").replace(/^(\d+)\s?%$/,"−$1 %"))}</div>`;
+  const textOnly = !media;
+  const code = c.code_value ? `<div class="codebox"><code>${esc(c.code_value)}</code><button onclick="copy('${esc(c.code_value)}')">Kopieren</button></div>` : "";
+  const exp = c.expiry ? `<span class="pill">${esc(c.expiry.replace(/^\w+\s/,m=>m[0].toUpperCase()+m.slice(1)))}</span>` : "";
+  const cta = c.cta ? `<a class="btn" href="${esc(c.cta.href||"#")}" target="_blank" rel="noopener noreferrer">${esc(c.cta.text.replace(/[❯→›>]+\s*$/,"").trim())}</a>` : "";
+  return `<article class="card ${p.light?"on-light":""} ${textOnly?"textonly":""}" style="--c:${p.c};--t:${p.t};--avbg:${p.t};--avfg:${p.c}">
+    <div class="hd" onclick="show('marke','${esc(c.brand)}')"><div class="av">${esc(initials(c.brand))}</div>
+      <div class="who"><b>${esc(c.brand)}</b><span>${ago(c.date)}</span></div><span class="chip">${LABEL[c.type]}</span></div>
+    ${dbg(c)}${media}<h2>${esc(c.title)}</h2>${c.teaser?`<p class="teaser">${esc(c.teaser)}</p>`:""}
+    ${exp}${code}${cta}
+    <div class="foot"><button onclick="toast('${esc(c.brand)} stummgeschaltet (Prototyp)')">Stummschalten</button><button onclick="unsub(${i})">Abmelden</button><button onclick="move(${i})">Gehört in Alltag</button></div>
+  </article>`;
+}
+// Feed beginnt bei FEED_DAYS: alter Bestand flutet sonst den ersten Start
+const FEED_DAYS = 14;
+// Tageszeitungen (ab 4 Mails pro Woche): nur die neueste Ausgabe im Feed, ältere unter der Marke
+const isDaily = b => (STATS[b]?.per_week ?? 0) >= 4 || CARDS.filter(c=>c.brand===b && NOW-new Date(c.date) < 7*864e5).length >= 4;
+function renderFeed(){
+  const seen=new Set(), recent=CARDS.filter(c=>isFeed(c) && NOW-new Date(c.date) < FEED_DAYS*864e5);
+  const older=b=>recent.filter(c=>c.brand===b).length-1;
+  const cs=recent.filter(c=>!isDaily(c.brand) || (!seen.has(c.brand) && seen.add(c.brand))); let html=`<header class="top"><h1>Feed</h1><div class="sub">${new Set(cs.map(c=>c.brand)).size} Marken · ${cs.length} Mails</div></header>`, last="";
+  for(const c of cs){ const d=dayLabel(c.date); if(d!==last){ html+=`<div class="day">${d}</div>`; last=d; } html+=feedCard(c); if(isDaily(c.brand) && older(c.brand)>0) html+=`<button class="more" onclick="show('marke','${esc(c.brand)}')">${older(c.brand)} ältere Ausgaben von ${esc(c.brand)}</button>`; }
+  return html+`<div class="end"><b>Das war's.</b><span>Codes, Bestellungen und Hinweise findest du unter Alltag.</span></div>`;
+}
+
+// ---- Alltag ----
+function codeState(c){ const age=(NOW-new Date(c.date))/6e4, ttl=c.code_ttl_min;
+  if(ttl!=null) return age<ttl ? {fresh:true, txt:`läuft in ${Math.ceil(ttl-age)} Min. ab`} : {fresh:false, txt:`abgelaufen (galt ${ttl} Min.)`};
+  return age<30 ? {fresh:true, txt:"Ablauf nicht in der Mail"} : {fresh:false, txt:"vermutlich abgelaufen"}; }
+function renderAlltag(){
+  const tx=CARDS.filter(c=>c.type==="TRANSAKTION");
+  const codes=tx.filter(c=>c.code_value), docs=tx.filter(c=>!c.code_value);
+  const fresh=codes.filter(c=>codeState(c).fresh), old=codes.filter(c=>!codeState(c).fresh);
+  const codeCard=(c,isOld)=>{ const s=codeState(c); return `<div class="acard code ${isOld?"old":""}"><div class="meta"><span>${esc(c.brand)} · ${ago(c.date)}</span></div>${dbg(c)}
+    <div class="val">${esc(c.code_value.replace(/^(\d{3})(\d{3})$/,"$1 $2"))}</div><div class="row"><button class="copy" onclick="copy('${esc(c.code_value)}')">Kopieren</button><span class="w">${s.txt}</span></div><button class="mv" onclick="move(${CARDS.indexOf(c)})">Gehört in den Feed</button></div>`; };
+  const kind=c=>c.signals.consent_trace==="doi"?"todo":/rechnung|facture|invoice|beleg|receipt|statement|auszug|quittung/i.test(c.title)?"beleg":/commande|order|bestell|exp[ée]di|versand|shipped|livraison|delivery/i.test(c.title)?"bestellung":"sonst";
+  const docRow=c=>{ const p=palette(c), dot=p.light?p.t:p.c;
+    const act = c.cta && c.cta.text.length<=18 ? `<a class="open" href="${esc(c.cta.href)}" target="_blank" rel="noopener noreferrer">${esc(c.cta.text)}</a>` : `<button class="open" onclick="toast('Würde die Mail öffnen')">Öffnen</button>`;
+    return `<div class="drow"><i style="background:${dot}"></i><div class="dt"><b>${esc(c.title)}</b><span>${esc(c.brand)} · ${ago(c.date)}</span>${dbg(c)}<button class="mv" onclick="move(${CARDS.indexOf(c)})">Gehört in den Feed</button></div>${act}</div>`; };
+  const group=(k,title)=>{ const xs=docs.filter(c=>kind(c)===k); return xs.length?`<div class="sect">${title}</div>${xs.map(docRow).join("")}`:""; };
+  let h=`<header class="top"><h1>Alltag</h1><div class="sub">${fresh.length?`${fresh.length} gültiger Code`:"Kein gültiger Code gerade"} · ${docs.length} Bestellungen, Belege, Konten</div></header>`;
+  if(fresh.length) h+=`<div class="stack">${fresh.map(c=>codeCard(c,false)).join("")}</div>`;
+  h+=group("todo","Zu erledigen")+group("bestellung","Bestellungen")+group("beleg","Belege")+group("sonst","Konten & Sonstiges");
+  if(old.length) h+=`<div class="sect">Ältere Codes (${old.length})</div><div class="stack" id="oldcodes" hidden>${old.map(c=>codeCard(c,true)).join("")}</div><button class="more" onclick="this.previousElementSibling.hidden=!this.previousElementSibling.hidden">anzeigen / ausblenden</button>`;
+  return h;
+}
+
+// ---- Folge ich ----
+function brands(){
+  const m=new Map();
+  for(const c of CARDS){ const bulk=c.signals.unsub_header.present||c.unsub; if(!bulk) continue;
+    const b=m.get(c.brand)||{name:c.brand,cards:[],sample:c}; b.cards.push(c); m.set(c.brand,b); }
+  return [...m.values()].map(b=>Object.assign(b,STATS[b.name]||{}));
+}
+let FILTER="meist";
+function renderFolge(){
+  let bs=brands();
+  const withStats=bs.filter(b=>b.per_week!=null);
+  const low=withStats.filter(b=>b.read_share!=null && b.read_share<.2);
+  if(FILTER==="selten") bs=bs.filter(b=>b.read_share!=null && b.read_share<.2);
+  if(FILTER==="neu") bs=bs.filter(b=>b.sample.signals.consent_trace);
+  bs.sort((a,b)=>(b.per_week??-1)-(a.per_week??-1));
+  const perWeek=withStats.reduce((s,b)=>s+b.per_week,0);
+  let h=`<header class="top"><div class="eyebrow">Folge ich</div><div class="bignum">${brands().length}<small>Marken</small></div>
+    <div class="sub">${withStats.length?`schicken dir zusammen etwa ${perWeek.toFixed(0)} Mails pro Woche`:"Zahlen pro Woche: noch nicht ermittelt"}</div></header>`;
+  if(low.length) h+=`<div class="warn"><div><b>${low.length} Marken liest du kaum</b><span>Zusammen ${low.reduce((s,b)=>s+b.per_week,0).toFixed(0)} Mails pro Woche</span></div><button class="seebtn" onclick="FILTER='selten';show('folge')">Ansehen</button></div>`;
+  h+=`<div class="tabs2">${[["meist","Meiste Mails"],["selten","Selten gelesen"],["neu","Neu"]].map(([k,l])=>`<button class="${FILTER===k?"on":""}" onclick="FILTER='${k}';show('folge')">${l}</button>`).join("")}</div>`;
+  h+=bs.map(b=>{ const p=palette(b.sample);
+    const rs = b.read_share==null ? "" : b.read_share<.2 ? '<span class="low">fast nie gelesen</span>' : Math.round(b.read_share*100)+" % gelesen";
+    const line = b.per_week==null ? esc(b.last_note||"noch keine Zahlen")
+      : b.per_week===0 ? `schreibt nicht mehr · ${esc(b.last_note||"")}`
+      : `${b.per_week.toFixed(1).replace(".",",")} pro Woche&nbsp;&nbsp;${rs}`;
+    return `<div class="brow" onclick="show('marke','${esc(b.name)}')"><div class="av" style="--avbg:${p.light?p.t:p.c};--avfg:#fff">${esc(initials(b.name))}</div><div><b>${esc(b.name)}</b><span>${line}</span></div><span class="chev">›</span></div>`; }).join("")||'<div class="box" style="margin:16px">Keine Marke in diesem Filter.</div>';
+  if(!withStats.length) h+=`<p class="note" style="margin:16px 20px">Nur Marken mit Abmelde-Header oder Abmelde-Link aus den geladenen Mails.</p>`;
+  return h;
+}
+
+// ---- Marke im Detail ----
+let BRAND=null;
+function renderMarke(){
+  const cs=CARDS.filter(c=>c.brand===BRAND), c=cs[0], p=palette(c), st=STATS[BRAND]||{};
+  const sig=c.signals, tr=cs.reduce((a,x)=>({px:a.px+(x.signals.tracking.pixel_present?1:0),tl:a.tl+(x.signals.tracking.tracked_links>0?1:0)}),{px:0,tl:0});
+  const doi=cs.find(x=>x.signals.consent_trace==="doi"), wel=cs.find(x=>x.signals.consent_trace==="welcome"), foot=cs.map(x=>x.signals.footer_sentence).find(Boolean);
+  const purposes=[...new Set(cs.map(x=>x.type==="WERBUNG"?"ANGEBOTE":x.type==="INFORMATION"?"NEWSLETTER":null).filter(Boolean))];
+  const d=s=>new Date(s).toLocaleDateString("de-DE",{day:"numeric",month:"long",year:"numeric"});
+  const bars = st.weeks ? `<div class="eyebrow" style="margin-top:6px">Mails pro Woche · letzte ${st.window_weeks||12} Wochen</div><div style="display:flex;align-items:flex-end;gap:5px;height:64px;margin:10px 0 18px">${st.weeks.map(v=>`<div style="flex:1;background:${p.light?p.t:p.c};height:${Math.max(4,v/Math.max(...st.weeks,1)*64)}px;border-radius:3px 3px 0 0" title="${v}"></div>`).join("")}</div>` : "";
+  let h=`<div class="mhead" style="--c:${p.c};--t:${p.t}"><button class="back" onclick="show(PREV)">‹ Zurück</button><div class="av mav" style="--avbg:${p.light?p.t:p.c};--avfg:#fff">${esc(initials(BRAND))}</div></div>
+  <div class="mbody"><h1>${esc(BRAND)}</h1><div class="sub">${st.first?`Seit ${d(st.first)} in deinem Postfach`:`Erste Mail: nicht ermittelt`}</div>
+  <div class="stats"><div><b>${st.n!=null?(st.n_note?st.n+"+":st.n):cs.length}</b><span>${st.n!=null?`Mails in ${st.window_weeks||12} Wochen`:"Mails (geladen)"}</span></div><div><b>${st.per_week!=null?st.per_week.toFixed(1).replace(".",","):"–"}</b><span>pro Woche</span></div><div><b>${st.read_share!=null?Math.round(st.read_share*100)+" %":"–"}</b><span>gelesen</span></div></div>
+  ${bars}
+  <div class="eyebrow">Anmeldung und Einwilligung</div><div class="box">
+    <div class="tr"><i class="${doi||wel?"":"no"}"></i><div><b>${doi?"Bestätigungs-Mail gefunden":wel?"Willkommens-Mail gefunden":"Anmeldung: nicht gefunden"}</b><span>${doi?`vom ${d(doi.date)} · Double-Opt-in`:wel?`vom ${d(wel.date)} · kein Beleg für Double-Opt-in`:"Keine Bestätigungs- oder Willkommens-Mail unter den geladenen Mails."}</span></div></div>
+    <div class="tr"><i class="${foot?"":"no"}"></i><div><b>${foot?"Grund laut Fußzeile":"Grund in der Fußzeile: nicht gefunden"}</b>${foot?`<span><i>„${esc(foot)}“</i></span>`:""}</div></div>
+    <div class="tr"><i class="${purposes.length?"":"no"}"></i><div><b>Du bekommst</b><div style="margin-top:4px">${purposes.map(x=>`<span class="tag t-${x==="ANGEBOTE"?"WERBUNG":"INFORMATION"}">${x}</span>`).join("")||"<span>nicht ableitbar</span>"}</div><span>aus den Mails abgeleitet</span></div></div>
+    <div class="note" style="border-top:1px solid #ddd;padding-top:10px">Nicht in den Mails: der genaue Wortlaut deiner Einwilligung. Den kann nur die Marke belegen.</div></div>
+  <div class="eyebrow">Tracking</div><div class="box"><b>${tr.px||tr.tl?"Diese Marke kann sehen, ob du ihre Mails öffnest":"Kein Zählpixel gefunden"}</b><br>
+    <span style="color:#555">In ${tr.px} von ${cs.length} geladenen Mails ist ein Zählpixel. ${tr.tl?`In ${tr.tl} laufen Links über einen Weiterleitungsdienst.`:""} In der App laden wir das Pixel nicht.</span></div>
+  <div class="eyebrow">Letzte Mails</div>${cs.map(x=>`<div class="mail"><div>${esc(x.title)}<span>${ago(x.date)}</span></div><span class="tag t-${x.type}" style="align-self:center">${LABEL[x.type]}</span></div>`).join("")}
+  <div class="acts"><button class="pri" onclick="unsub(${CARDS.indexOf(c)})">Abmelden</button><button onclick="toast('stummgeschaltet (Prototyp)')">Stummschalten</button></div>
+  <p class="note">${sig.unsub_header.one_click?"Ein-Klick-Abmelden möglich (List-Unsubscribe-Post).":sig.unsub_header.present?"Abmelden öffnet den Link der Marke.":"Kein Abmelde-Header, nur Link im Mailtext."}</p></div>`;
+  return h;
+}
+
+// ---- Router ----
+let VIEW="feed", PREV="feed";
+function show(v,arg){ if(v==="marke"){ PREV=VIEW==="marke"?PREV:VIEW; BRAND=arg; } VIEW=v;
+  const app=$("#app"); app.className="phone "+({feed:"",alltag:"alltag",folge:"folge",marke:"marke"}[v]);
+  app.innerHTML={feed:renderFeed,alltag:renderAlltag,folge:renderFolge,marke:renderMarke}[v]();
+  $("#nav").innerHTML=[["feed","◐","Feed"],["alltag","▤","Alltag"],["folge","☰","Folge ich"]].map(([k,i,l])=>`<button class="${(v===k||(v==="marke"&&PREV===k))?"on":""}" onclick="show('${k}')"><i>${i}</i>${l}</button>`).join("");
+  window.scrollTo(0,0); }
+show(location.hash.slice(1)||"feed");
+</script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+From: Maison Lumen <hello@maisonlumen.example>
+To: test@example.com
+Subject: Willkommen bei Maison Lumen
+List-Unsubscribe: <https://maisonlumen.example/unsub?u=1>
+Authentication-Results: mx.example; spf=pass; dkim=pass; dmarc=fail
+MIME-Version: 1.0
+Content-Type: multipart/alternative;
+ boundary="===============5896626199897551540=="
+
+--===============5896626199897551540==
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+
+Willkommen in unserer Welt aus Licht. Du erh=C3=A4ltst diese E-Mail, weil du =
+dich am 3.11.2025 auf maisonlumen.example f=C3=BCr unseren Newsletter angemel=
+det hast.
+
+Abmelden: https://x.example/unsub
+
+--===============5896626199897551540==
+Content-Type: text/html; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
+MIME-Version: 1.0
+
+<div style=3D"display:none;max-height:0;overflow:hidden;mso-hide:all">Sch=C3=
+=B6n, dass du dabei bist</div><img src=3D"https://maisonlumen.example/hero.jp=
+g" alt=3D"Kollektion" width=3D"600" height=3D"300"><h2>Willkommen in unserer =
+Welt aus Licht</h2><p>Ab jetzt bekommst du Neuheiten und Geschichten aus unse=
+rer Werkstatt. Wir freuen uns, dass du dabei bist und zeigen dir, wie unsere =
+Leuchten entstehen.</p><table><tr><td style=3D"background-color:#8a2d3b;paddi=
+ng:12px 30px"><a href=3D"https://click.maisonlumen.example/r?u=3D1&utm_source=
+=3Dnl" style=3D"color:#fff">Zur Kollektion</a></td></tr></table><p style=3D"f=
+ont-size:11px">Du erh=C3=A4ltst diese E-Mail, weil du dich am 3.11.2025 auf m=
+aisonlumen.example f=C3=BCr unseren Newsletter angemeldet hast.</p><table><tr=
+><td style=3D"font-size:12px"><a href=3D"https://x.example/unsub">Unsubscribe=
+</a> =C2=B7 Musterstra=C3=9Fe 1</td></tr></table><img src=3D"https://track.ma=
+iler.example/o.gif?id=3Dabc" width=3D"1" height=3D"1" alt=3D"">
+
+--===============5896626199897551540==--
