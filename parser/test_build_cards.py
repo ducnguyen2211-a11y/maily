@@ -27,3 +27,10 @@ from cardparser import NOTICE_RE
 assert NOTICE_RE.search("Tax and Price Updates for Apps") and NOTICE_RE.search("Unsere AGB ändern sich")
 assert not NOTICE_RE.search("Black Week: 15 % auf alles") and not NOTICE_RE.search("Neue Saison, neue Looks")
 print("ok hinweise")
+
+from build_cards import cache_hero
+# verdächtige Bild-URLs werden gar nicht erst geladen (kein Netzaufruf: Rückgabe vor dem Abruf)
+for u in ["https://click.shop.example/hero.jpg", "https://cdn.shop.example/h.jpg?utm_source=nl",
+          "https://cdn.shop.example/h.jpg?uid=123", "https://cdn.shop.example/a%40b.example/h.jpg", "cid:x"]:
+    assert cache_hero(u, "unused", "a@b.example") is None, u
+print("ok hero")

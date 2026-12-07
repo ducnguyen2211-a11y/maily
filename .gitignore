@@ -12,3 +12,4 @@ mails_api/
 # nur lokal: interne Übergabe, verworfene Referenz-Skizzen
 CLAUDE.md
 skizzen/ref-*.png
+.hero/

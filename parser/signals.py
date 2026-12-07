@@ -20,6 +20,7 @@ def unsub_header(headers):
 TRACK_HOST = re.compile(r"(^|\.)(click|clicks|track|trk|trck|links?|email|e|go|ct|r|mandrillapp|sendgrid|list-manage|"
                         r"mailchimp|klclick\d*|klaviyo|hubspot\w*|sailthru|mcsv|exacttarget|sfmc|cheetahmail|rs6|"
                         r"emltrk|ngrok|customeriomail|braze|bnc|iterable|marketo|mkto)\.", re.I)
+TRACK_PARAM = re.compile(r"[?&](utm_|mc_eid|_hsenc|mkt_tok|sc_|ref=)")
 
 # Zählaufrufe erkennt man oft nur an der Adresse, nicht an der Größe (z. B. .../g/collect?...uid=...)
 PIXEL_URL = re.compile(r"google-analytics\.com|/(g/)?collect\b|/(wf/)?open(\.gif|\.png|\b)|/pixel\b|/beacon\b|/track(ing)?/open|/imp(ression)?\b", re.I)
@@ -45,7 +46,7 @@ def tracking(soup, sender_domain=""):
         host = urlparse(u).hostname or ""
         if sender_domain and host.endswith(sender_domain) and not TRACK_HOST.search(host):
             continue
-        if TRACK_HOST.search(host) or re.search(r"[?&](utm_|mc_eid|_hsenc|mkt_tok|sc_|ref=)", u):
+        if TRACK_HOST.search(host) or TRACK_PARAM.search(u):
             tracked += 1
     return {"pixels": pixels, "links": len(links), "tracked_links": tracked, "pixel_present": pixels > 0}
 
