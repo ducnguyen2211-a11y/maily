@@ -3,12 +3,12 @@
 **Newsletters as a feed, not an inbox.** A rule-based parser that turns marketing and newsletter emails from Gmail into brand cards, keeps codes and receipts apart, and shows what each sender can track. Personal side project, runs locally on my own inbox only.
 
 <p>
-  <img src="skizzen/7-feed.png" width="230" alt="Feed: one card per brand in its own accent colour">
-  <img src="skizzen/10-alltag.png" width="230" alt="Everyday tab: codes, orders, receipts">
-  <img src="skizzen/9-marke-im-detail.png" width="230" alt="Brand detail: volume, consent trace, tracking">
+  <img src="screenshots/feed.jpg" width="230" alt="Feed: one card per brand, brand colour as accent">
+  <img src="screenshots/alltag.jpg" width="230" alt="Everyday tab: orders, receipts, to-dos">
+  <img src="screenshots/marke.jpg" width="230" alt="Brand detail: consent trace and tracking">
 </p>
 
-<sub>Sketches with invented brands. UI copy is German.</sub>
+<sub>The demo prototype rendering the invented test emails. UI copy is German.</sub>
 
 ## Problem
 
@@ -29,6 +29,7 @@ Me first. Gmail read access is a *restricted scope*: serving other people requir
 | **"Following" is derived from Gmail, not a sign-up system:** senders with an unsubscribe header, mails per week, read share, first seen. | No brand cooperation needed. Numbers only cover the fetched window, so "since" is shown only when the first mail clearly falls inside it. |
 | **Consent shown as a trace, never as proof:** double opt-in mail with date, the footer sentence quoted verbatim, otherwise "not found". | Honest, but often empty (see results), so empty states are mandatory. |
 | **Tracking transparency without tracking:** count pixels and tracked links per brand, wording "*can* see whether you open". Pixels and tracking links are never loaded. | Some hero images can't be shown when they're served from a tracking host. |
+| **Calm cards, brand colour only as accent** (avatar, numbers). First drafts gave every card the brand's full colour. | Full colour made brands instantly recognisable but the feed loud and hard to scan; neutral cards read like a tool you trust. |
 | **One-click unsubscribe** via `List-Unsubscribe-Post` (RFC 8058), else open the link. | |
 
 ## Result
@@ -81,7 +82,8 @@ parser/fetch_eml.py     Gmail API, read-only, local
 parser/build_cards.py   cards -> clickable prototype (data embedded, stays in the ignored mail folder)
 prototyp/template.html  prototype UI without data
 fixtures/               8 invented emails + labels
-skizzen/                design sketches (invented brands)
+skizzen/                early design sketches (invented brands)
+screenshots/            demo screenshots
 ```
 
 ## Not built (on purpose)
