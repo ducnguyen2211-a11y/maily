@@ -4,7 +4,9 @@
 
 **Newsletters as a feed, not an inbox.** A rule-based parser that turns marketing and newsletter emails from Gmail into brand cards, keeps codes and receipts apart, and shows what each sender can track. Personal side project, runs locally on my own inbox only. **[Live demo →](https://ducnguyen2211-a11y.github.io/maily/demo/)**
 
-**Product docs:** [PRD](docs/en/PRD.md) · [Architecture](docs/en/ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [How I work: a product team of AI agents](docs/en/HOW-I-WORK.md)
+**Product docs:** [PRD](docs/en/PRD.md) · [Architecture](docs/en/ARCHITECTURE.md) · [Roadmap](ROADMAP.md) · [How I work: a product team of AI agents](docs/en/HOW-I-WORK.md) · [Decisions](docs/en/DECISIONS.md)
+
+<a href="https://ducnguyen2211-a11y.github.io/maily/demo/"><img src="docs/en/img/demo.gif" width="300" alt="maily demo: Feed, Everyday, Following and brand detail (invented emails)"></a>
 
 <p>
   <img src="screenshots/feed.jpg" width="230" alt="Feed: one card per brand, brand colour as accent">
