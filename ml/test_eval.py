@@ -27,12 +27,12 @@ with tempfile.TemporaryDirectory() as d:
         f.write("id;typ\n" + "".join(f"{a[:-4]};{t}\n" for a, t in labels_lesen(LAB)) + "fehlt;WERBUNG\nx;QUATSCH\n")
     semi = labels_lesen(p)
     assert semi[:19] == labels_lesen(LAB) and len(semi) == 21
-    erg, fehler, ungueltig = laufen([(EML, p)])
+    erg, fehler, ungueltig = laufen([(EML, p)], split="datei")
     assert ungueltig == 1 and sum(fehler.values()) == 1 and "FileNotFoundError" in str(fehler)
 print("ok labels")
 
 # Lauf auf den Fixtures (Mechaniktest, keine Qualitätsaussage)
-erg, fehler, ungueltig = laufen([(EML, LAB)])
+erg, fehler, ungueltig = laufen([(EML, LAB)], split="datei")
 out = bericht(erg, fehler, ungueltig, ("test", "dev"))
 t, d = out["test"], out["dev"]
 assert (t["n"], d["n"]) == (8, 11) and not fehler and not ungueltig
@@ -46,7 +46,7 @@ assert not any(a[:-4] in md for a, _ in labels_lesen(LAB)), "Dateinamen in der A
 print("ok fixtures")
 
 # austauschbare Vorhersage: alles Feed -> jede Alltag-Mail ist ein Alltag->Feed-Fehler
-erg, fehler, _ = laufen([(EML, LAB)], fn=lambda karte: "INFORMATION")
+erg, fehler, _ = laufen([(EML, LAB)], fn=lambda karte: "INFORMATION", split="datei")
 t = bericht(erg, fehler, 0)["test"]
 assert t["alltag_nach_feed"]["k"] == 4 and t["feed_alltag"]["k"] == 4 and t["konfidenz"]["high"]["fehler"] >= 1
 print("ok vorhersage")
@@ -54,8 +54,25 @@ print("ok vorhersage")
 # Absturz zählt als falsch und bei Alltag als verpasst, nicht als ausgelassen
 def kaputt(karte):
     raise ValueError
-erg, fehler, _ = laufen([(EML, LAB)], fn=kaputt)
+erg, fehler, _ = laufen([(EML, LAB)], fn=kaputt, split="datei")
 t = bericht(erg, fehler, 0)["test"]
 assert t["n"] == 8 and t["feed_alltag"]["k"] == 0 and t["alltag_nach_feed"]["k"] == 4, t
 assert t["parser_fehler"] == {"ValueError": 8}
 print("ok absturz")
+
+# Split nach Absender: gleiche Domain (auch Subdomain) -> gleiche Hälfte; ohne lesbaren Absender Dateiname
+from eval import absender_domain
+with tempfile.TemporaryDirectory() as d:
+    def eml(name, von):
+        p = os.path.join(d, name)
+        with open(p, "w", encoding="utf-8") as f:
+            f.write(f"From: {von}\nSubject: x\n\nhallo\n")
+        return p
+    assert absender_domain(eml("a.eml", "Shop <news@mail.Shop.example>")) == "shop.example"
+    assert absender_domain(eml("b.eml", "info@shop.example")) == "shop.example"
+    assert absender_domain(eml("c.eml", "kaputt")) is None
+    with open(os.path.join(d, "l.csv"), "w", encoding="utf-8") as f:
+        f.write("datei,typ\na.eml,WERBUNG\nb.eml,WERBUNG\n")
+    erg, _, _ = laufen([(d, os.path.join(d, "l.csv"))])
+    assert len(erg) == 2 and erg[0]["h"] == erg[1]["h"] == haelfte("shop.example")
+print("ok absender")

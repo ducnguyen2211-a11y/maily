@@ -15,7 +15,7 @@ Für Claude Code (vom Repo-Wurzelordner aus):
 ## Tools
 
 - `parse_email(pfad | roh)`: Genau eines der beiden Argumente. Garantie: Alltag-Mails (TRANSAKTION, Code, persönlich) liefern nur Klassifikation `{brand, type, conf, personal, code}`. Alle anderen liefern die Karte mit URLs ohne Parameter (kein Query, kein Fragment), ohne mailto und ohne Code-Wert.
-  Grenze: Die Garantie hängt an der Typ-Erkennung. Hält der Parser eine Alltag-Mail für Feed (Messung #25 auf frischen echten Mails, Testhälfte: 22/71 = 31 % vor, 8/71 = 11 % nach der Zweifelsregel), kommt ihr Text mit. Tokens im URL-Pfad (statt Query) bleiben stehen. Den Server deshalb nicht auf echte Mail-Ordner richten, solange die Fehlerquote so hoch ist.
+  Grenze: Die Garantie hängt an der Typ-Erkennung. Hält der Parser eine Alltag-Mail für Feed (Messung #25 auf frischen echten Mails, Testhälfte, Split nach Absender: 25/68 = 37 % vor, 10/68 = 15 % nach der Zweifelsregel), kommt ihr Text mit. Tokens im URL-Pfad (statt Query) bleiben stehen. Den Server deshalb nicht auf echte Mail-Ordner richten, solange die Fehlerquote so hoch ist.
 - `classify(pfad | roh)`: `{typ, conf, personal, code}`. `code` ist nur `true/false`. Nutzt die Regeln; ein Klassifikator (AP 16) kann später davor, fehlt er, gelten die Regeln.
 - `measure(ordner, labels)`: Zahlen wie `parser/measure.py` (Typ-Genauigkeit, Feed/Alltag, Code, Konfidenz, Signalhäufigkeit). Nur Zahlen, keine Inhalte, schreibt keine `results.json`.
 

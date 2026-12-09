@@ -10,7 +10,7 @@ Last updated 2026-12-07 (evening). What gets built and why: [PRD](docs/en/PRD.md
 | ✅ | **1 · Gmail, local.** Read-only OAuth for my own account, emails through the parser, cards as JSON, clickable prototype | Done. 139 emails from four weeks of my inbox, end to end |
 | 🔨 **Now** | **2 · App (Expo / React Native).** Feed and Everyday on the device, no server, 16 user stories | Waves A and B mostly done, wave C in progress (below). The app code lives in a private repo |
 | **Next** | **3 · "Following" and brand detail,** derived from Gmail: who I'm subscribed to, how much they send, consent trace, tracking | Only after the beta shows how often the signals exist at all |
-| ✅ | **Eval harness and MCP server.** Held-out evaluation with Wilson intervals ([`ml/eval.py`](ml/eval.py)); local read-only MCP server ([`mcp/`](mcp/)) | Done 2026-12-07. Feed/Everyday 86.5 % on 89 fresh held-out emails, still below the 90 % exit criterion |
+| ✅ | **Eval harness and MCP server.** Held-out evaluation with Wilson intervals ([`ml/eval.py`](ml/eval.py)); local read-only MCP server ([`mcp/`](mcp/)) | Done 2026-12-07. Feed/Everyday 83.7 % on 86 fresh held-out emails (split by sender), below the 90 % exit criterion |
 | **Later** | **4 · Open.** Small classifier from user corrections, multi-user operation (Google verification), other providers | Depends on beta numbers |
 
 ## Phase 2 in waves

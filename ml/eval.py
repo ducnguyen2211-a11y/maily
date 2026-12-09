@@ -1,11 +1,13 @@
 """Eval-Harness: misst eine Vorhersage (Regeln, später Klassifikator/Hybrid) auf einer festen Testhälfte.
 
-Aufruf:  python -X utf8 -I ml/eval.py ORDNER LABELS.csv [ORDNER2 LABELS2 ...] [--json out.json] [--dev]
+Aufruf:  python -X utf8 -I ml/eval.py ORDNER LABELS.csv [ORDNER2 LABELS2 ...] [--json out.json] [--dev] [--split datei]
 LABELS:  'datei,typ' (Komma, wie measure.py) oder 'id;typ' (Semikolon, id = Dateiname ohne .eml).
-Split:   sha1(dateiname) % 2 -> 0 = dev, 1 = test. Berichtet wird nur test (--dev zeigt dev zusätzlich).
+Split:   sha1(Absender-Domain) % 2 -> 0 = dev, 1 = test, damit Mails derselben Vorlage nicht in beiden Hälften liegen
+         (sonst wirken an dev gestimmte Regeln auf test besser, als sie sind). --split datei: alter Split nach Dateiname.
+         Berichtet wird nur test (--dev zeigt dev zusätzlich).
 Ausgabe: nur Zahlen, nie Betreffs, Absender oder Dateinamen.
 """
-import csv, hashlib, json, math, os, statistics, sys, time
+import csv, email.parser, email.utils, hashlib, json, math, os, statistics, sys, time
 from collections import Counter
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "parser"))
 from cardparser import parse_eml
@@ -30,8 +32,21 @@ def wilson(k, n, z=1.959964):
     return max(0.0, m - h), min(1.0, m + h)
 
 
-def haelfte(datei):
-    return "test" if int(hashlib.sha1(datei.encode("utf-8")).hexdigest(), 16) % 2 else "dev"
+def haelfte(schluessel):
+    return "test" if int(hashlib.sha1(schluessel.encode("utf-8")).hexdigest(), 16) % 2 else "dev"
+
+
+def absender_domain(pfad):
+    """Domain aus From, auf die letzten zwei Teile gekürzt (news.shop.de -> shop.de). None, wenn nicht lesbar."""
+    # ponytail: letzte zwei Labels, bei co.uk & Co. fallen verschiedene Firmen zusammen; Public-Suffix-Liste, falls das stört
+    try:
+        with open(pfad, "rb") as f:
+            h = email.parser.BytesHeaderParser().parse(f)
+        adr = email.utils.parseaddr(str(h.get("From", "")))[1].lower()
+    except Exception:
+        return None
+    dom = adr.rpartition("@")[2].strip(".>")
+    return ".".join(dom.split(".")[-2:]) if "." in dom else None
 
 
 def labels_lesen(pfad):
@@ -56,7 +71,7 @@ def labels_lesen(pfad):
     return out
 
 
-def laufen(paare, fn=vorhersage):
+def laufen(paare, fn=vorhersage, split="absender"):
     """paare: [(ordner, labels_pfad)] -> Liste von Ergebnissen (ohne Dateinamen) + Fehlerzähler."""
     erg, fehler, ungueltig = [], Counter(), 0
     for ordner, lab in paare:
@@ -64,17 +79,18 @@ def laufen(paare, fn=vorhersage):
             if typ not in TYPEN:
                 ungueltig += 1
                 continue
+            schluessel = (absender_domain(os.path.join(ordner, datei)) or datei) if split == "absender" else datei
             t0 = time.perf_counter()
             try:
                 karte = parse_eml(os.path.join(ordner, datei))
                 pred = fn(karte)
             except Exception as e:
-                fehler[(haelfte(datei), type(e).__name__)] += 1
+                fehler[(haelfte(schluessel), type(e).__name__)] += 1
                 # Absturz zählt als falsch (bei Alltag als verpasst), sonst wäre die Quote geschönt
-                erg.append({"h": haelfte(datei), "label": typ, "pred": None, "conf": "absturz",
+                erg.append({"h": haelfte(schluessel), "label": typ, "pred": None, "conf": "absturz",
                             "ms": (time.perf_counter() - t0) * 1000})
                 continue
-            erg.append({"h": haelfte(datei), "label": typ, "pred": pred, "conf": karte.get("conf"),
+            erg.append({"h": haelfte(schluessel), "label": typ, "pred": pred, "conf": karte.get("conf"),
                         "ms": (time.perf_counter() - t0) * 1000})
     return erg, fehler, ungueltig
 
@@ -105,8 +121,8 @@ def kennzahlen(erg):
     }
 
 
-def bericht(erg, fehler, ungueltig, haelften=("test",)):
-    out = {"split": "sha1(dateiname) % 2, 1 = test", "labels_ungueltig": ungueltig}
+def bericht(erg, fehler, ungueltig, haelften=("test",), split="absender"):
+    out = {"split": ("sha1(absender-domain) % 2" if split == "absender" else "sha1(dateiname) % 2") + ", 1 = test", "labels_ungueltig": ungueltig}
     for h in haelften:
         k = kennzahlen([e for e in erg if e["h"] == h])
         k["parser_fehler"] = {t: c for (hh, t), c in fehler.items() if hh == h}
@@ -146,19 +162,23 @@ def markdown(out):
 
 
 def main(argv):
-    args, js, dev = [], None, False
+    args, js, dev, split = [], None, False, "absender"
     it = iter(argv)
     for a in it:
         if a == "--json":
             js = next(it, None)
         elif a == "--dev":
             dev = True
+        elif a == "--split":
+            split = next(it, "")
+            if split not in ("absender", "datei"):
+                sys.exit(__doc__)
         else:
             args.append(a)
     if not args or len(args) % 2 or (js is None and "--json" in argv):
         sys.exit(__doc__)
-    erg, fehler, ungueltig = laufen(list(zip(args[::2], args[1::2])))
-    out = bericht(erg, fehler, ungueltig, ("test", "dev") if dev else ("test",))
+    erg, fehler, ungueltig = laufen(list(zip(args[::2], args[1::2])), split=split)
+    out = bericht(erg, fehler, ungueltig, ("test", "dev") if dev else ("test",), split)
     print(markdown(out))
     if js:
         with open(js, "w", encoding="utf-8") as f:

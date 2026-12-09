@@ -42,17 +42,19 @@ Me first. Gmail read access is a *restricted scope*: serving other people requir
 
 All numbers come from real emails from my inbox; the mails themselves stay local and are never committed.
 
-**Fresh held-out measurement (latest, Dec 2026).** 181 real emails the rules had never seen, labelled blind by three different models (majority vote; no model saw the others' labels or the parser output). Fixed split by `sha1(filename) % 2`; numbers below are from the held-out half only (n = 89), with 95 % Wilson intervals, produced by [`ml/eval.py`](ml/eval.py).
+**Fresh held-out measurement (latest, Dec 2026).** 181 real emails the rules had never seen, labelled blind by three different models (majority vote; no model saw the others' labels or the parser output). Split by **sender domain** (`sha1(domain) % 2`, 50 domains), so that mails from the same sender domain never sit in both halves (one brand sending from several domains can still leak across); numbers below are from the held-out half only (n = 86), with 95 % Wilson intervals, produced by [`ml/eval.py`](ml/eval.py).
 
 | | Rules alone | + "when in doubt, Everyday" rule |
 |---|---|---|
-| Feed/Everyday right | 65/89 = 73.0 % (63.0–81.2) | **77/89 = 86.5 % (77.9–92.1)** |
-| Everyday mail shown in the Feed (the costly error) | 22/71 = 31.0 % | **8/71 = 11.3 % (5.8–20.7)** |
-| Feed mail moved to Everyday | 2/18 | 4/18 |
+| Feed/Everyday right | 61/86 = 70.9 % (60.6–79.5) | **72/86 = 83.7 % (74.5–90.0)** |
+| Everyday mail shown in the Feed (the costly error) | 25/68 = 36.8 % | **10/68 = 14.7 % (8.2–25.0)** |
+| Feed mail moved to Everyday | 0/18 | 4/18 |
 
-- The first measurement (below) was optimistic: rules tuned on a small set dropped to 73 % on fresh mail. Errors sat almost entirely in low/mid confidence (high confidence: 0 errors in 30).
+An earlier version of this table split by file name and showed 86.5 %. Splitting by sender is stricter: with a file-name split, several mails of one template land in both halves, and rules tuned on one half look better on the other than they are. A second rule tuned on the development half (weak Feed evidence and no unsubscribe header → Everyday) improved only 1 of 89 test mails for exactly that reason and was not shipped.
+
+- The first measurement (below) was optimistic: rules tuned on a small set dropped to 71 % on fresh mail. Errors sat almost entirely in low/mid confidence (high confidence: 0 errors in 22 on the test half).
 - The fix is one cheap rule, not a model: *low confidence and no `List-Unsubscribe` header → Everyday*, because a missed login code costs more than an extra card.
-- Caveats: the set was selected without unsubscribe words, so it is transaction-heavy (only 18 Feed emails in the test half); four rule variants were looked at on the test half too, so the 86.5 % is slightly optimistic. It is still **below the 90 % exit criterion** in the [roadmap](ROADMAP.md#exit-criterion-for-the-beta), so the classifier question stays open.
+- Caveats: the set was selected without unsubscribe words, so it is transaction-heavy (only 18 Feed emails in the test half); the rule was chosen while looking at an earlier test half, so the 83.7 % may be slightly optimistic; with 50 sender domains the halves are small. It is clearly **below the 90 % exit criterion** in the [roadmap](ROADMAP.md#exit-criterion-for-the-beta), so the classifier question stays open.
 
 **First measurement** (`parser/measure.py`, hand-labelled):
 
